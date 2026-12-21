@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T01:20:00Z",
+  "epgUrl": "",
+  "categories": [
+    {
+      "id": "ulusal",
+      "name": "Ulusal",
+      "order": 1
+    },
+    {
+      "id": "haber",
+      "name": "Haber",
+      "order": 2
+    },
+    {
+      "id": "belgesel",
+      "name": "Belgesel & Yaşam",
+      "order": 3
+    },
+    {
+      "id": "cocuk",
+      "name": "Çocuk",
+      "order": 4
+    }
+  ],
+  "channels": [
+    {
+      "id": "trt1",
+      "name": "TRT 1",
+      "categoryId": "ulusal",
+      "order": 1,
+      "epgId": "TRT1.tr@HD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "atv",
+      "name": "ATV",
+      "categoryId": "ulusal",
+      "order": 2,
+      "epgId": "ATV.tr@SD",
+      "logoUrl": "https://i.imgur.com/HyVUwFC.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "showtv",
+      "name": "Show TV",
+      "categoryId": "ulusal",
+      "order": 3,
+      "epgId": "ShowTV.tr@SD",
+      "logoUrl": "https://i.imgur.com/1l7SCCu.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "kanald",
+      "name": "Kanal D",
+      "categoryId": "ulusal",
+      "order": 4,
+      "epgId": "KanalD.tr@SD",
+      "logoUrl": "https://i.imgur.com/9o1atM6.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
+          "referer": "https://www.kanald.com.tr/"
+        }
+      ]
+    },
+    {
+      "id": "startv",
+      "name": "Star TV",
+      "categoryId": "ulusal",
+      "order": 5,
+      "epgId": "StarTV.tr@SD",
+      "logoUrl": "https://i.imgur.com/9O3DHRB.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5",
+          "referer": "https://www.startv.com.tr/"
+        }
+      ]
+    },
+    {
+      "id": "nowtv",
+      "name": "NOW",
+      "categoryId": "ulusal",
+      "order": 6,
+      "epgId": "NOW.tr@SD",
+      "logoUrl": "https://i.imgur.com/5EYjWK7.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "tv8",
+      "name": "TV8",
+      "categoryId": "ulusal",
+      "order": 7,
+      "epgId": "TV8.tr@SD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+          "referer": "https://www.tv8.com.tr/"
+        }
+      ]
+    },
+    {
+      "id": "kanal7",
+      "name": "Kanal 7",
+      "categoryId": "ulusal",
+      "order": 8,
+      "epgId": "Kanal7.tr@SD",
+      "logoUrl": "https://i.imgur.com/0gq9xOm.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
+          "userAgent": "Mozilla/5.0",
+          "referer": "https://www.kanal7.com/"
+        },
+        {
+          "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8",
+          "userAgent": "Mozilla/5.0",
+          "referer": "https://www.kanal7.com/"
+        }
+      ]
+    },
+    {
+      "id": "tv360",
+      "name": "360 TV",
+      "categoryId": "ulusal",
+      "order": 9,
+      "epgId": "360.tr@SD",
+      "logoUrl": "https://i.imgur.com/agn47sQ.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8",
+          "referer": "https://www.tv360.com.tr/"
+        }
+      ]
+    },
+    {
+      "id": "beyaztv",
+      "name": "Beyaz TV",
+      "categoryId": "ulusal",
+      "order": 10,
+      "epgId": "BeyazTV.tr@SD",
+      "logoUrl": "https://i.imgur.com/uykIdML.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
+          "referer": "https://www.beyaztv.com.tr/"
+        }
+      ]
+    },
+    {
+      "id": "a2tv",
+      "name": "A2 TV",
+      "categoryId": "ulusal",
+      "order": 11,
+      "epgId": "A2TV.tr@SD",
+      "logoUrl": "https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ntv",
+      "name": "NTV",
+      "categoryId": "haber",
+      "order": 12,
+      "epgId": "NTV.tr@SD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/NTV_%28Turkey%29_logo.svg/960px-NTV_%28Turkey%29_logo.svg.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web",
+          "referer": "https://www.ntv.com.tr/"
+        }
+      ]
+    },
+    {
+      "id": "trthaber",
+      "name": "TRT Haber",
+      "categoryId": "haber",
+      "order": 13,
+      "epgId": "TRTHaber.tr@SD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "cnnturk",
+      "name": "CNN Türk",
+      "categoryId": "haber",
+      "order": 14,
+      "epgId": "CNNTurk.tr@SD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/CNN_T%C3%BCrk_logo.svg/960px-CNN_T%C3%BCrk_logo.svg.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "http://85.117.61.84/cnnturk/index.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "haberturk",
+      "name": "Habertürk",
+      "categoryId": "haber",
+      "order": 15,
+      "epgId": "HaberturkTV.tr@SD",
+      "logoUrl": "https://i.imgur.com/6Tw3rUp.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "halktv",
+      "name": "Halk TV",
+      "categoryId": "haber",
+      "order": 16,
+      "epgId": "HalkTV.tr@SD",
+      "logoUrl": "https://i.imgur.com/xM0HA30.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "sozcutv",
+      "name": "Sözcü TV",
+      "categoryId": "haber",
+      "order": 17,
+      "epgId": "SozcuTV.tr@SD",
+      "logoUrl": "https://i.imgur.com/BxpdvsG.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ahaber",
+      "name": "A Haber",
+      "categoryId": "haber",
+      "order": 18,
+      "epgId": "AHaber.tr@SD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "dmax",
+      "name": "DMAX",
+      "categoryId": "belgesel",
+      "order": 19,
+      "epgId": "DMAX.tr@SD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/DMAX_BLACK.svg/960px-DMAX_BLACK.svg.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "trtbelgesel",
+      "name": "TRT Belgesel",
+      "categoryId": "belgesel",
+      "order": 20,
+      "epgId": "TRTBelgesel.tr@SD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png",
+      "isDefaultFavorite": true,
+      "streams": [
+        {
+          "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "trt2",
+      "name": "TRT 2",
+      "categoryId": "belgesel",
+      "order": 21,
+      "epgId": "TRT2.tr@SD",
+      "logoUrl": "https://i.imgur.com/iOCQdyD.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://tv-trt2.medya.trt.com.tr/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "trtmuzik",
+      "name": "TRT Müzik",
+      "categoryId": "belgesel",
+      "order": 22,
+      "epgId": "TRTMuzik.tr@SD",
+      "logoUrl": "https://i.imgur.com/JgUzRH8.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "trtcocuk",
+      "name": "TRT Çocuk",
+      "categoryId": "cocuk",
+      "order": 23,
+      "epgId": "TRTCocuk.tr@SD",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "minikacocuk",
+      "name": "Minika Çocuk",
+      "categoryId": "cocuk",
+      "order": 24,
+      "epgId": "MinikaCocuk.tr@SD",
+      "logoUrl": "https://i.imgur.com/VCywMTv.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "minikago",
+      "name": "MinikaGO",
+      "categoryId": "cocuk",
+      "order": 25,
+      "epgId": "MinikaGo.tr@SD",
+      "logoUrl": "https://i.imgur.com/qIoipDq.png",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8"
+        }
+      ]
+    }
+  ]
+}
