@@ -1,6 +1,6 @@
-# sade-tv-data
+# etona-data
 
-The channel list that the Sade TV app downloads. The app reads `channels.json` from `main`
+The channel list that the Etona app downloads. The app reads `channels.json` from `main`
 at start, so **a merge to `main` reaches every device** without an app update.
 
 | File | Purpose |

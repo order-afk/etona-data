@@ -163,7 +163,7 @@ def write_report(channels, results, epg_error, epg_missing, output: Path) -> boo
     critical = bool(dead or epg_error)
 
     text = [
-        "## Sade TV Günlük Yayın & EPG Kontrolü",
+        "## Etona Günlük Yayın & EPG Kontrolü",
         f"- **Oynatılabilen akış:** {alive} / {len(results)}",
         f"- **Çalışan kaynağı olmayan kanal:** {len(dead)}",
         f"- **Yalnızca bölge kısıtlı kaynağı olan kanal:** {len(region)}",
