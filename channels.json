@@ -45,7 +45,7 @@
           "url": "https://trt.daioncdn.net/trt-1/master.m3u8?app=web"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trt1.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trt1.webp"
     },
     {
       "id": "atv",
@@ -62,7 +62,7 @@
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/atv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/atv.webp"
     },
     {
       "id": "showtv",
@@ -80,7 +80,7 @@
           "referer": "https://www.showtv.com.tr/"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/showtv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/showtv.webp"
     },
     {
       "id": "kanald",
@@ -99,7 +99,7 @@
           "referer": "https://www.kanald.com.tr/"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/kanald.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/kanald.webp"
     },
     {
       "id": "startv",
@@ -118,7 +118,7 @@
           "referer": "https://www.startv.com.tr/"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/startv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/startv.webp"
     },
     {
       "id": "nowtv",
@@ -135,7 +135,7 @@
           "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/nowtv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/nowtv.webp"
     },
     {
       "id": "tv8",
@@ -150,7 +150,7 @@
           "referer": "https://www.tv8.com.tr/"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/tv8.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/tv8.webp"
     },
     {
       "id": "kanal7",
@@ -176,7 +176,7 @@
           "referer": "https://www.kanal7.com/"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/kanal7.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/kanal7.webp"
     },
     {
       "id": "tv360",
@@ -191,7 +191,7 @@
           "referer": "https://www.tv360.com.tr/"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/tv360.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/tv360.webp"
     },
     {
       "id": "beyaztv",
@@ -206,7 +206,7 @@
           "referer": "https://www.beyaztv.com.tr/"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/beyaztv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/beyaztv.webp"
     },
     {
       "id": "a2tv",
@@ -220,7 +220,7 @@
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/a2tv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/a2tv.webp"
     },
     {
       "id": "cnbce",
@@ -234,7 +234,7 @@
           "url": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/cnbce.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/cnbce.webp"
     },
     {
       "id": "trtturk",
@@ -248,7 +248,7 @@
           "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtturk.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtturk.webp"
     },
     {
       "id": "trtavaz",
@@ -262,7 +262,7 @@
           "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtavaz.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtavaz.webp"
     },
     {
       "id": "trtkurdi",
@@ -276,7 +276,7 @@
           "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtkurdi.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtkurdi.webp"
     },
     {
       "id": "diyanettv",
@@ -293,7 +293,7 @@
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/diyanettv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/diyanettv.webp"
     },
     {
       "id": "ntv",
@@ -308,7 +308,7 @@
           "referer": "https://www.ntv.com.tr/"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/ntv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/ntv.webp"
     },
     {
       "id": "trthaber",
@@ -322,7 +322,7 @@
           "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trthaber.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trthaber.webp"
     },
     {
       "id": "cnnturk",
@@ -336,7 +336,7 @@
           "url": "http://85.117.61.84/cnnturk/index.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/cnnturk.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/cnnturk.webp"
     },
     {
       "id": "haberturk",
@@ -354,7 +354,7 @@
           "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/haberturk.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/haberturk.webp"
     },
     {
       "id": "halktv",
@@ -371,7 +371,7 @@
           "url": "https://halktv.daioncdn.net/halktv/halktv.m3u8?app=web"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/halktv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/halktv.webp"
     },
     {
       "id": "sozcutv",
@@ -391,7 +391,7 @@
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/sozcutv.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/sozcutv.webp"
     },
     {
       "id": "ahaber",
@@ -408,7 +408,7 @@
           "url": "https://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/ahaber.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/ahaber.webp"
     },
     {
       "id": "tv24",
@@ -422,7 +422,7 @@
           "url": "https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/tv24.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/tv24.webp"
     },
     {
       "id": "tgrthaber",
@@ -436,7 +436,7 @@
           "url": "https://canli.tgrthaber.com/tgrt.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/tgrthaber.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/tgrthaber.webp"
     },
     {
       "id": "bloomberght",
@@ -450,7 +450,7 @@
           "url": "https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?app=web"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/bloomberght.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/bloomberght.webp"
     },
     {
       "id": "ekoturk",
@@ -464,7 +464,7 @@
           "url": "https://cdn.ekoturk.net/hls/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/ekoturk.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/ekoturk.webp"
     },
     {
       "id": "krt",
@@ -478,7 +478,7 @@
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/krthd.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/krt.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/krt.webp"
     },
     {
       "id": "flashhaber",
@@ -492,7 +492,7 @@
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/flashhaber.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/flashhaber.webp"
     },
     {
       "id": "trtspor",
@@ -509,7 +509,7 @@
           "url": "https://trt.daioncdn.net/trtspor/master.m3u8?app=web&platform=trtspor"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtspor.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtspor.webp"
     },
     {
       "id": "trtsporyildiz",
@@ -526,7 +526,7 @@
           "url": "https://tv-trtspor2.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtsporyildiz.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtsporyildiz.webp"
     },
     {
       "id": "aspor",
@@ -543,7 +543,7 @@
           "url": "https://trkvz-live.ercdn.net/asporhd/asporhd.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/aspor.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/aspor.webp"
     },
     {
       "id": "dmax",
@@ -557,7 +557,7 @@
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/dmax.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/dmax.webp"
     },
     {
       "id": "trtbelgesel",
@@ -571,7 +571,7 @@
           "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtbelgesel.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtbelgesel.webp"
     },
     {
       "id": "trt2",
@@ -585,7 +585,7 @@
           "url": "https://tv-trt2.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trt2.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trt2.webp"
     },
     {
       "id": "trtmuzik",
@@ -599,7 +599,7 @@
           "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtmuzik.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtmuzik.webp"
     },
     {
       "id": "dreamturk",
@@ -613,7 +613,7 @@
           "url": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/dreamturk.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/dreamturk.webp"
     },
     {
       "id": "trtcocuk",
@@ -627,7 +627,7 @@
           "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtcocuk.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtcocuk.webp"
     },
     {
       "id": "minikacocuk",
@@ -641,7 +641,7 @@
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/minikacocuk.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/minikacocuk.webp"
     },
     {
       "id": "minikago",
@@ -655,7 +655,7 @@
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/minikago.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/minikago.webp"
     },
     {
       "id": "trtdiyanetcocuk",
@@ -669,7 +669,7 @@
           "url": "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8"
         }
       ],
-      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtdiyanetcocuk.webp"
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtdiyanetcocuk.webp"
     }
   ]
 }

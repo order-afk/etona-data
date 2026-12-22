@@ -13,9 +13,9 @@ from PIL import Image, features
 
 DATA_FILE = Path("channels.json")
 LOGOS_DIR = Path("logos")
-RAW_BASE = "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos"
+RAW_BASE = "https://raw.githubusercontent.com/order-afk/etona-data/main/logos"
 MAX_SIZE = (160, 160)
-USER_AGENT = "SadeTVLogoSync/1.0 (+https://github.com/order-afk/sade-tv-data)"
+USER_AGENT = "EtonaLogoSync/1.0 (+https://github.com/order-afk/etona-data)"
 
 
 def download(url: str) -> bytes:
@@ -43,7 +43,7 @@ def optimize_logo(raw: bytes, out_path: Path, use_webp: bool) -> int:
 
 def main() -> int:
     if not DATA_FILE.exists():
-        print("Hata: channels.json bulunamadi. ~/sade-tv-data icinde calistirin.")
+        print("Hata: channels.json bulunamadi. ~/etona-data icinde calistirin.")
         return 1
 
     use_webp = bool(features.check("webp"))
