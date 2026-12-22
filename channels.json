@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T03:05:00Z",
+  "updatedAt": "2026-12-22T00:15:17Z",
   "epgUrl": "https://www.open-epg.com/files/turkey.xml.gz",
   "categories": [
     {
@@ -36,13 +36,13 @@
       "categoryId": "ulusal",
       "order": 1,
       "epgId": "TRT1.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trt1.webp"
     },
     {
       "id": "atv",
@@ -50,13 +50,13 @@
       "categoryId": "ulusal",
       "order": 2,
       "epgId": "atv.tr",
-      "logoUrl": "https://i.imgur.com/HyVUwFC.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/atv.webp"
     },
     {
       "id": "showtv",
@@ -64,13 +64,13 @@
       "categoryId": "ulusal",
       "order": 3,
       "epgId": "ShowTV.tr",
-      "logoUrl": "https://i.imgur.com/1l7SCCu.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/showtv.webp"
     },
     {
       "id": "kanald",
@@ -78,14 +78,14 @@
       "categoryId": "ulusal",
       "order": 4,
       "epgId": "KanalD.tr",
-      "logoUrl": "https://i.imgur.com/9o1atM6.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
           "referer": "https://www.kanald.com.tr/"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/kanald.webp"
     },
     {
       "id": "startv",
@@ -93,14 +93,14 @@
       "categoryId": "ulusal",
       "order": 5,
       "epgId": "StarTV.tr",
-      "logoUrl": "https://i.imgur.com/9O3DHRB.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5",
           "referer": "https://www.startv.com.tr/"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/startv.webp"
     },
     {
       "id": "nowtv",
@@ -108,13 +108,13 @@
       "categoryId": "ulusal",
       "order": 6,
       "epgId": "NOW.tr",
-      "logoUrl": "https://i.imgur.com/5EYjWK7.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/nowtv.webp"
     },
     {
       "id": "tv8",
@@ -122,14 +122,14 @@
       "categoryId": "ulusal",
       "order": 7,
       "epgId": "TV8.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
           "referer": "https://www.tv8.com.tr/"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/tv8.webp"
     },
     {
       "id": "kanal7",
@@ -137,7 +137,6 @@
       "categoryId": "ulusal",
       "order": 8,
       "epgId": "kanal7.tr",
-      "logoUrl": "https://i.imgur.com/0gq9xOm.png",
       "isDefaultFavorite": true,
       "streams": [
         {
@@ -150,7 +149,8 @@
           "userAgent": "Mozilla/5.0",
           "referer": "https://www.kanal7.com/"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/kanal7.webp"
     },
     {
       "id": "tv360",
@@ -158,14 +158,14 @@
       "categoryId": "ulusal",
       "order": 9,
       "epgId": "360.tr",
-      "logoUrl": "https://i.imgur.com/agn47sQ.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8",
           "referer": "https://www.tv360.com.tr/"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/tv360.webp"
     },
     {
       "id": "beyaztv",
@@ -173,14 +173,14 @@
       "categoryId": "ulusal",
       "order": 10,
       "epgId": "BeyazTV.tr",
-      "logoUrl": "https://i.imgur.com/uykIdML.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
           "referer": "https://www.beyaztv.com.tr/"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/beyaztv.webp"
     },
     {
       "id": "a2tv",
@@ -188,13 +188,13 @@
       "categoryId": "ulusal",
       "order": 11,
       "epgId": "A2.tr",
-      "logoUrl": "https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/a2tv.webp"
     },
     {
       "id": "cnbce",
@@ -202,13 +202,13 @@
       "categoryId": "ulusal",
       "order": 12,
       "epgId": "CNBCE.tr",
-      "logoUrl": "https://s.cnbce.com/dist/images/logo-nav.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/cnbce.webp"
     },
     {
       "id": "trtturk",
@@ -216,13 +216,13 @@
       "categoryId": "ulusal",
       "order": 13,
       "epgId": "TRTTurk.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtturk.webp"
     },
     {
       "id": "trtavaz",
@@ -230,13 +230,13 @@
       "categoryId": "ulusal",
       "order": 14,
       "epgId": "TRTAvaz.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TRT_Avaz_logo.svg/960px-TRT_Avaz_logo.svg.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtavaz.webp"
     },
     {
       "id": "trtkurdi",
@@ -244,13 +244,13 @@
       "categoryId": "ulusal",
       "order": 15,
       "epgId": "TRTKurdi.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/TRT_Kurd%C3%AE_logo.svg/960px-TRT_Kurd%C3%AE_logo.svg.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtkurdi.webp"
     },
     {
       "id": "diyanettv",
@@ -258,13 +258,13 @@
       "categoryId": "ulusal",
       "order": 16,
       "epgId": "",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Diyanet_TV_logo.svg/960px-Diyanet_TV_logo.svg.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/diyanettv.webp"
     },
     {
       "id": "ntv",
@@ -272,14 +272,14 @@
       "categoryId": "haber",
       "order": 17,
       "epgId": "NTV.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/NTV_%28Turkey%29_logo.svg/960px-NTV_%28Turkey%29_logo.svg.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web",
           "referer": "https://www.ntv.com.tr/"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/ntv.webp"
     },
     {
       "id": "trthaber",
@@ -287,13 +287,13 @@
       "categoryId": "haber",
       "order": 18,
       "epgId": "TRTHaber.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trthaber.webp"
     },
     {
       "id": "cnnturk",
@@ -301,13 +301,13 @@
       "categoryId": "haber",
       "order": 19,
       "epgId": "CNNTurk.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/CNN_T%C3%BCrk_logo.svg/960px-CNN_T%C3%BCrk_logo.svg.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "http://85.117.61.84/cnnturk/index.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/cnnturk.webp"
     },
     {
       "id": "haberturk",
@@ -315,13 +315,13 @@
       "categoryId": "haber",
       "order": 20,
       "epgId": "HABERTURKTV.tr",
-      "logoUrl": "https://i.imgur.com/6Tw3rUp.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/haberturk.webp"
     },
     {
       "id": "halktv",
@@ -329,13 +329,13 @@
       "categoryId": "haber",
       "order": 21,
       "epgId": "HalkTV.tr",
-      "logoUrl": "https://i.imgur.com/xM0HA30.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/halktv.webp"
     },
     {
       "id": "sozcutv",
@@ -343,13 +343,13 @@
       "categoryId": "haber",
       "order": 22,
       "epgId": "SOZCUTV.tr",
-      "logoUrl": "https://i.imgur.com/BxpdvsG.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/sozcutv.webp"
     },
     {
       "id": "ahaber",
@@ -357,13 +357,13 @@
       "categoryId": "haber",
       "order": 23,
       "epgId": "AHaber.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/ahaber.webp"
     },
     {
       "id": "tv24",
@@ -371,13 +371,13 @@
       "categoryId": "haber",
       "order": 24,
       "epgId": "24.tr",
-      "logoUrl": "https://i.imgur.com/8FO41es.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/tv24.webp"
     },
     {
       "id": "tgrthaber",
@@ -385,13 +385,13 @@
       "categoryId": "haber",
       "order": 25,
       "epgId": "TGRTHaber.tr",
-      "logoUrl": "https://i.imgur.com/PrxwKDw.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://canli.tgrthaber.com/tgrt.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/tgrthaber.webp"
     },
     {
       "id": "bloomberght",
@@ -399,13 +399,13 @@
       "categoryId": "haber",
       "order": 26,
       "epgId": "BloombergHT.tr",
-      "logoUrl": "https://i.imgur.com/bmkXfIE.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?app=web"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/bloomberght.webp"
     },
     {
       "id": "ekoturk",
@@ -413,13 +413,13 @@
       "categoryId": "haber",
       "order": 27,
       "epgId": "Ekoturk.tr",
-      "logoUrl": "https://www.dsmart.com.tr/epg/images/0x60/5ffc18c6cfef0b15933a8b65",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://cdn.ekoturk.net/hls/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/ekoturk.webp"
     },
     {
       "id": "krt",
@@ -427,13 +427,13 @@
       "categoryId": "haber",
       "order": 28,
       "epgId": "",
-      "logoUrl": "https://i.imgur.com/9ZKqdQJ.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/krthd.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/krt.webp"
     },
     {
       "id": "flashhaber",
@@ -446,7 +446,8 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/flashhaber.webp"
     },
     {
       "id": "trtspor",
@@ -454,13 +455,13 @@
       "categoryId": "spor",
       "order": 30,
       "epgId": "TRTSpor.tr",
-      "logoUrl": "https://i.imgur.com/6tv0zxh.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtspor.webp"
     },
     {
       "id": "trtsporyildiz",
@@ -468,13 +469,13 @@
       "categoryId": "spor",
       "order": 31,
       "epgId": "TRTSporYildiz.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg/960px-TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtsporyildiz.webp"
     },
     {
       "id": "aspor",
@@ -482,13 +483,13 @@
       "categoryId": "spor",
       "order": 32,
       "epgId": "ASpor.tr",
-      "logoUrl": "https://i.imgur.com/ZhkZzLf.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/aspor.webp"
     },
     {
       "id": "dmax",
@@ -496,13 +497,13 @@
       "categoryId": "belgesel",
       "order": 33,
       "epgId": "DMAX.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/DMAX_BLACK.svg/960px-DMAX_BLACK.svg.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/dmax.webp"
     },
     {
       "id": "trtbelgesel",
@@ -510,13 +511,13 @@
       "categoryId": "belgesel",
       "order": 34,
       "epgId": "TRTBelgesel.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png",
       "isDefaultFavorite": true,
       "streams": [
         {
           "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtbelgesel.webp"
     },
     {
       "id": "trt2",
@@ -524,13 +525,13 @@
       "categoryId": "belgesel",
       "order": 35,
       "epgId": "TRT2.tr",
-      "logoUrl": "https://i.imgur.com/iOCQdyD.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv-trt2.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trt2.webp"
     },
     {
       "id": "trtmuzik",
@@ -538,13 +539,13 @@
       "categoryId": "belgesel",
       "order": 36,
       "epgId": "TRTMuzik.tr",
-      "logoUrl": "https://i.imgur.com/JgUzRH8.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtmuzik.webp"
     },
     {
       "id": "dreamturk",
@@ -552,13 +553,13 @@
       "categoryId": "belgesel",
       "order": 37,
       "epgId": "",
-      "logoUrl": "https://i.imgur.com/vJ8VaZi.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/dreamturk.webp"
     },
     {
       "id": "trtcocuk",
@@ -566,13 +567,13 @@
       "categoryId": "cocuk",
       "order": 38,
       "epgId": "TRTCocuk.tr",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtcocuk.webp"
     },
     {
       "id": "minikacocuk",
@@ -580,13 +581,13 @@
       "categoryId": "cocuk",
       "order": 39,
       "epgId": "MinikaCocuk.tr",
-      "logoUrl": "https://i.imgur.com/VCywMTv.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/minikacocuk.webp"
     },
     {
       "id": "minikago",
@@ -594,13 +595,13 @@
       "categoryId": "cocuk",
       "order": 40,
       "epgId": "MinikaGO.tr",
-      "logoUrl": "https://i.imgur.com/qIoipDq.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/minikago.webp"
     },
     {
       "id": "trtdiyanetcocuk",
@@ -608,13 +609,13 @@
       "categoryId": "cocuk",
       "order": 41,
       "epgId": "TRTDiyanetCocuk.tr",
-      "logoUrl": "https://i.imgur.com/8PmXz9t.png",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8"
         }
-      ]
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtdiyanetcocuk.webp"
     }
   ]
 }
