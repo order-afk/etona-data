@@ -15,14 +15,27 @@ TS = (b"\x47" + b"\x00" * 187) * 4
 
 
 class Server(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"  # Keeps connections open, as real servers do.
     hits: dict = {}
+    connections = 0
+
+    def setup(self):
+        super().setup()
+        Server.connections += 1
+        self.twin = Server.connections % 2
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        if path.startswith("/twins/"):
+            return self.answer_as_twin(path)
         Server.hits[path] = count = Server.hits.get(path, 0) + 1
         name = path.strip("/").split("/")[0]
         if name == "forbidden" or (name == "locked" and path.endswith(".ts")):
             return self.answer(401 if name == "locked" else 403)
+        if name in ("moved", "loop"):
+            return self.answer(302, location="/good3/master.m3u8" if name == "moved" else self.path)
+        if name == "hangup":
+            self.close_connection = True  # Without announcing it, like a server that ran into its idle limit.
         if name == "referer" and self.headers.get("Referer") != "https://tv.example/":
             return self.answer(403)
         if path.endswith("master.m3u8"):
@@ -43,8 +56,20 @@ class Server(BaseHTTPRequestHandler):
             return self.answer(200, b"<html>error</html>" if name == "html" else TS)
         self.answer(404)
 
-    def answer(self, code, body=b""):
+    def answer_as_twin(self, path):
+        """Two servers behind one name, each with its own segment numbers, as TGRT Haber has."""
+        base = 5000 if self.twin else 600000
+        if path.endswith(".m3u8"):
+            Server.hits[path] = count = Server.hits.get(path, 0) + 1
+            return self.answer(200, b"#EXTM3U\n#EXT-X-TARGETDURATION:2\n#EXT-X-MEDIA-SEQUENCE:%d\n" % (base + count) +
+                               b"".join(b"#EXTINF:2.0,\n%d.ts\n" % (base + count + i) for i in range(4)))
+        number = int(path.split("/")[-1].split(".")[0])
+        self.answer(200, TS) if number // 1000 == base // 1000 else self.answer(404)
+
+    def answer(self, code, body=b"", location=None):
         self.send_response(code)
+        if location:
+            self.send_header("Location", location)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -83,6 +108,20 @@ class ProbeTest(unittest.TestCase):
     def test_starts_behind_the_live_edge_like_a_player(self):
         # Some CDNs list the newest segment a moment before they serve it.
         self.assertEqual(OK, self.check("early").status)
+
+    def test_stays_with_one_server_like_a_player(self):
+        for _ in range(4):
+            result = self.check("twins", "live.m3u8")
+            self.assertEqual(OK, result.status, result.reason)
+
+    def test_a_connection_closed_by_the_server_is_replaced(self):
+        self.assertEqual(OK, self.check("hangup").status)
+
+    def test_redirects_are_followed(self):
+        result = self.check("moved")
+        self.assertEqual(OK, result.status, result.reason)
+        self.assertTrue(result.redirected_to.endswith("/good3/master.m3u8"), result.redirected_to)
+        self.assertEqual(BROKEN, self.check("loop").status)
 
     def test_refused_is_not_broken(self):
         self.assertEqual(GEO, self.check("forbidden").status)

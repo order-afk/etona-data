@@ -3,23 +3,25 @@
 A playlist that answers "200 #EXTM3U" can still be dead: its variants may be gone,
 its segments forbidden, or its clock stopped. So this follows the whole way a player
 goes: master playlist -> variant -> a segment near the live edge -> first bytes of media, and then
-looks again to see whether the playlist moved on.
+looks again to see whether the playlist moved on. Like a player, it stays connected to
+the same server all the way.
 
 Standard library only, so that it runs on a bare GitHub runner.
 """
 from __future__ import annotations
 
+import http.client
 import re
 import ssl
 import time
-import urllib.error
 import urllib.request
 from dataclasses import asdict, dataclass, field
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import SplitResult, urljoin, urlsplit
 
 DEFAULT_USER_AGENT = "Mozilla/5.0"
 PLAYLIST_LIMIT = 1024 * 1024
 SEGMENT_BYTES = 16 * 1024
+MAX_REDIRECTS = 10
 SEGMENTS_BEHIND_LIVE = 3
 # The app never plays above this in TV mode, so a taller variant proves nothing.
 PREFERRED_MAX_HEIGHT = 1080
@@ -57,22 +59,95 @@ class ProbeError(Exception):
         self.status = status
 
 
-def _get(url: str, headers: dict[str, str], timeout: float, limit: int, what: str) -> tuple[bytes, str]:
-    request = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return response.read(limit), response.geturl()
-    except urllib.error.HTTPError as error:
-        status = GEO if error.code in (401, 403, 451) else BROKEN
-        raise ProbeError(f"{what}: HTTP {error.code}", status) from None
-    except ssl.SSLError as error:
-        raise ProbeError(f"{what}: TLS ({error.reason})") from None
-    except (urllib.error.URLError, OSError, ValueError) as error:
-        raise ProbeError(f"{what}: {getattr(error, 'reason', error)}") from None
+class _Client:
+    """Keeps one connection per host open, as players do.
+
+    A name can stand for several servers that number their segments independently (TGRT
+    Haber, December 2026). With a new connection per request, the playlist of one would be
+    followed by a segment request to the other: 404, although the stream is fine.
+    """
+
+    def __init__(self, headers: dict[str, str], timeout: float):
+        self.headers, self.timeout = headers, timeout
+        self.connections: dict[tuple[str, str], http.client.HTTPConnection] = {}
+        self.proxies = urllib.request.getproxies()
+
+    def __enter__(self) -> _Client:
+        return self
+
+    def __exit__(self, *_) -> None:
+        self.close()
+
+    def close(self) -> None:
+        for connection in self.connections.values():
+            connection.close()  # The next request opens it again.
+
+    def get(self, url: str, what: str, first: int | None = None) -> tuple[bytes, str]:
+        """The answer, or only its [first] bytes, and the address after redirects."""
+        try:
+            for _ in range(MAX_REDIRECTS):
+                code, location, body = self._request(url, first)
+                if code in (301, 302, 303, 307, 308) and location:
+                    url = urljoin(url, location)
+                elif code < 300:
+                    return body, url
+                else:
+                    raise ProbeError(f"{what}: HTTP {code}", GEO if code in (401, 403, 451) else BROKEN)
+        except ssl.SSLError as error:
+            self.close()
+            raise ProbeError(f"{what}: TLS ({error.reason})") from None
+        except (http.client.HTTPException, OSError, ValueError) as error:
+            self.close()
+            raise ProbeError(f"{what}: {error or type(error).__name__}") from None
+        raise ProbeError(f"{what}: çok fazla yönlendirme")
+
+    def _request(self, url: str, first: int | None) -> tuple[int, str | None, bytes]:
+        parts = urlsplit(url)
+        if parts.scheme not in ("http", "https") or not parts.hostname:
+            raise ValueError("geçersiz adres")
+        # Asking only for what is read leaves the connection usable afterwards.
+        headers = {**self.headers, "Range": f"bytes=0-{first - 1}"} if first else self.headers
+        key = (parts.scheme, parts.netloc)
+        connection = self.connections.get(key)
+        if connection is None:
+            connection = self.connections[key] = self._connection(parts)
+        idle = connection.sock is not None
+        try:
+            response = self._send(connection, parts, headers)
+        except (ConnectionError, http.client.BadStatusLine, ssl.SSLError):
+            if not idle:
+                raise
+            connection.close()  # The server had ended the idle connection: open another.
+            response = self._send(connection, parts, headers)
+        body = response.read(first or PLAYLIST_LIMIT)
+        if not response.isclosed():
+            connection.close()  # The rest of the answer is still on its way.
+        return response.status, response.getheader("Location"), body
+
+    def _send(self, connection, parts: SplitResult, headers: dict[str, str]) -> http.client.HTTPResponse:
+        target = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+        if parts.scheme == "http" and self._proxy(parts):
+            target = f"http://{parts.netloc}{target}"
+        connection.request("GET", target, headers=headers)
+        return connection.getresponse()
+
+    def _proxy(self, parts: SplitResult) -> SplitResult | None:
+        proxy = self.proxies.get(parts.scheme)
+        return urlsplit(proxy) if proxy and not urllib.request.proxy_bypass(parts.hostname) else None
+
+    def _connection(self, parts: SplitResult) -> http.client.HTTPConnection:
+        secure, proxy = parts.scheme == "https", self._proxy(parts)
+        kind = http.client.HTTPSConnection if secure else http.client.HTTPConnection
+        if not proxy:
+            return kind(parts.hostname, parts.port, timeout=self.timeout)
+        connection = kind(proxy.hostname, proxy.port, timeout=self.timeout)
+        if secure:
+            connection.set_tunnel(parts.hostname, parts.port)
+        return connection
 
 
-def _playlist(url: str, headers: dict[str, str], timeout: float, what: str) -> tuple[list[str], str]:
-    body, final_url = _get(url, headers, timeout, PLAYLIST_LIMIT, what)
+def _playlist(client: _Client, url: str, what: str) -> tuple[list[str], str]:
+    body, final_url = client.get(url, what)
     text = body.decode("utf-8", errors="ignore").lstrip("\ufeff").strip()
     if not text.startswith("#EXTM3U"):
         raise ProbeError(f"{what}: #EXTM3U yok")
@@ -146,42 +221,9 @@ def probe(
     headers = {"User-Agent": user_agent or DEFAULT_USER_AGENT}
     if referer:
         headers["Referer"] = referer
-    started = time.monotonic()
     try:
-        lines, final_url = _playlist(url, headers, timeout, "playlist")
-        if final_url != url:
-            result.redirected_to = final_url
-
-        variants = _variants(lines)
-        if variants:
-            result.heights = sorted({v["height"] for v in variants if v["height"]})
-            result.max_bitrate = max((v["bandwidth"] or 0 for v in variants), default=0) or None
-            result.codecs = sorted({v["codecs"] for v in variants if v["codecs"]})
-            fitting = [v for v in variants if (v["height"] or 0) <= PREFERRED_MAX_HEIGHT] or variants
-            best = max(fitting, key=lambda v: (v["height"] or 0, v["bandwidth"] or 0))
-            media_url = urljoin(final_url, best["uri"])
-            lines, media_url = _playlist(media_url, headers, timeout, "variant")
-        else:
-            media_url = final_url
-
-        uris, target, window, sequence = _segments(lines)
-        if not uris:
-            raise ProbeError("variant: segment yok")
-        result.target_duration, result.window_seconds = target, round(window, 1)
-        if "#EXT-X-ENDLIST" in lines:
-            raise ProbeError("canlı değil (ENDLIST)")
-
-        encrypted = any(line.startswith("#EXT-X-KEY:") and "METHOD=NONE" not in line for line in lines)
-        # Where players start. The newest segment may be listed a moment before it is served.
-        start = uris[-min(SEGMENTS_BEHIND_LIVE, len(uris))]
-        data, _ = _get(urljoin(media_url, start), headers, timeout, SEGMENT_BYTES, "segment")
-        result.container = _container(data, encrypted)
-        result.startup_ms = round((time.monotonic() - started) * 1000)
-
-        if check_advancing:
-            result.advancing = _advances(media_url, headers, timeout, target, sequence, uris[-1])
-            if not result.advancing:
-                raise ProbeError("yayın ilerlemiyor (donmuş playlist)")
+        with _Client(headers, timeout) as client:
+            _follow(client, result, check_advancing)
         result.status = OK
     except ProbeError as error:
         result.status, result.reason = error.status, str(error)
@@ -190,13 +232,51 @@ def probe(
     return result
 
 
-def _advances(url: str, headers: dict, timeout: float, target: float, sequence: int, last: str) -> bool:
+def _follow(client: _Client, result: Result, check_advancing: bool) -> None:
+    url, started = result.url, time.monotonic()
+    lines, final_url = _playlist(client, url, "playlist")
+    if final_url != url:
+        result.redirected_to = final_url
+
+    variants = _variants(lines)
+    if variants:
+        result.heights = sorted({v["height"] for v in variants if v["height"]})
+        result.max_bitrate = max((v["bandwidth"] or 0 for v in variants), default=0) or None
+        result.codecs = sorted({v["codecs"] for v in variants if v["codecs"]})
+        fitting = [v for v in variants if (v["height"] or 0) <= PREFERRED_MAX_HEIGHT] or variants
+        best = max(fitting, key=lambda v: (v["height"] or 0, v["bandwidth"] or 0))
+        media_url = urljoin(final_url, best["uri"])
+        lines, media_url = _playlist(client, media_url, "variant")
+    else:
+        media_url = final_url
+
+    uris, target, window, sequence = _segments(lines)
+    if not uris:
+        raise ProbeError("variant: segment yok")
+    result.target_duration, result.window_seconds = target, round(window, 1)
+    if "#EXT-X-ENDLIST" in lines:
+        raise ProbeError("canlı değil (ENDLIST)")
+
+    encrypted = any(line.startswith("#EXT-X-KEY:") and "METHOD=NONE" not in line for line in lines)
+    # Where players start. The newest segment may be listed a moment before it is served.
+    start = uris[-min(SEGMENTS_BEHIND_LIVE, len(uris))]
+    data, _ = client.get(urljoin(media_url, start), "segment", SEGMENT_BYTES)
+    result.container = _container(data, encrypted)
+    result.startup_ms = round((time.monotonic() - started) * 1000)
+
+    if check_advancing:
+        result.advancing = _advances(client, media_url, target, sequence, uris[-1])
+        if not result.advancing:
+            raise ProbeError("yayın ilerlemiyor (donmuş playlist)")
+
+
+def _advances(client: _Client, url: str, target: float, sequence: int, last: str) -> bool:
     # Media3 itself gives up on a playlist after 3.5 target durations without a change.
     deadline = time.monotonic() + min(max(target, 2) * 3.5, 40)
     while time.monotonic() < deadline:
         time.sleep(min(max(target / 2, 1), 5))
         try:
-            uris, _, _, newer = _segments(_playlist(url, headers, timeout, "variant")[0])
+            uris, _, _, newer = _segments(_playlist(client, url, "variant")[0])
         except ProbeError:
             continue
         if newer > sequence or (uris and uris[-1] != last):

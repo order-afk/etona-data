@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T13:30:00Z",
+  "updatedAt": "2026-12-22T15:40:00Z",
   "epgUrl": "https://www.open-epg.com/files/turkey.xml.gz",
   "categories": [
     {
@@ -334,10 +334,6 @@
       "streams": [
         {
           "url": "http://85.117.61.84/cnnturk/index.m3u8"
-        },
-        {
-          "url": "https://live.duhnet.tv/S2/HLS_LIVE/cnnturknp/playlist.m3u8",
-          "referer": "https://www.cnnturk.com/"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/cnnturk.webp"
@@ -559,10 +555,6 @@
       "streams": [
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8"
-        },
-        {
-          "url": "https://dogus.daioncdn.net/dmax/dmax.m3u8?ce=3&app=web",
-          "referer": "https://www.dmax.com.tr/"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/dmax.webp"
