@@ -9,14 +9,15 @@ at start, so **a merge to `main` reaches every device** without an app update.
 | `logos/` | Channel logos (WebP) |
 | `SOURCES.md` | Where each backup address comes from and how far it was verified |
 | `scripts/check_streams.py` | Checks the file, every stream and the EPG |
-| `.github/workflows/check-streams.yml` | Runs the check daily and on every change |
+| `scripts/qa-gate.sh` | Offline checks: unit tests, `channels.json`, logos, leftovers |
+| `.github/workflows/ci.yml` | Runs the QA gate on every pull request and on `main` |
+| `.github/workflows/check-streams.yml` | Checks streams and EPG daily and after a change on `main` |
 
 ## Changing a stream
 
 ```bash
 python3 scripts/check_streams.py --channel trt1
-python3 scripts/check_streams.py --schema-only
-python3 -m unittest discover tests
+./scripts/qa-gate.sh
 ```
 
 Order matters: the app starts with the first stream and moves down when one fails. It tries

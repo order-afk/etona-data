@@ -1,0 +1,28 @@
+name: Etona Data CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Every app reads channels.json from main, so a mistake must not get there.
+  qa-gate:
+    name: QA gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run QA gate
+        run: ./scripts/qa-gate.sh
