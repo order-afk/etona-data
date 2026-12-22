@@ -7,31 +7,66 @@ on:
     branches: [main]
     paths:
       - "channels.json"
-      - "scripts/check_streams.py"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/check-streams.yml"
+  pull_request:
+    paths:
+      - "channels.json"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/check-streams.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  # Every app reads channels.json from main, so a mistake must not get there.
+  validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_streams.py --schema-only
+      - run: python3 -m unittest discover tests
+
+  check:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
+      # Exit code 1 is a finding (a channel is down), reported in the issue below.
+      # Anything else means that the check itself failed, and must be seen as such.
       - name: Run stream and EPG check
-        continue-on-error: true
-        run: python3 scripts/check_streams.py
-
-      - name: Mark status
         id: status
         run: |
-          if grep -q "### ❌ Kritik Hatalar" stream_report.md; then
-            echo "has_broken=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_broken=false" >> "$GITHUB_OUTPUT"
-          fi
+          code=0
+          python3 scripts/check_streams.py || code=$?
+          case "$code" in
+            0) echo "has_broken=false" >> "$GITHUB_OUTPUT" ;;
+            1) echo "has_broken=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$code" ;;
+          esac
+          cat stream_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      # Comparing a few days shows which sources come and go.
+      - name: Keep the full result
+        uses: actions/upload-artifact@v4
+        with:
+          name: stream-report
+          path: stream_report.json
+          retention-days: 30
 
       - name: Open, update, or close alert issue
         uses: actions/github-script@v7

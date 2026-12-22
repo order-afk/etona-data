@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T00:15:17Z",
+  "updatedAt": "2026-12-22T13:30:00Z",
   "epgUrl": "https://www.open-epg.com/files/turkey.xml.gz",
   "categories": [
     {
@@ -40,6 +40,9 @@
       "streams": [
         {
           "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8"
+        },
+        {
+          "url": "https://trt.daioncdn.net/trt-1/master.m3u8?app=web"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trt1.webp"
@@ -52,6 +55,9 @@
       "epgId": "atv.tr",
       "isDefaultFavorite": true,
       "streams": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8"
+        },
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
         }
@@ -67,7 +73,11 @@
       "isDefaultFavorite": true,
       "streams": [
         {
-          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8"
+          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8"
+        },
+        {
+          "url": "https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558",
+          "referer": "https://www.showtv.com.tr/"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/showtv.webp"
@@ -83,6 +93,10 @@
         {
           "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
           "referer": "https://www.kanald.com.tr/"
+        },
+        {
+          "url": "https://kdlive.duhnet.tv/S2/HLS_LIVE/kanalddainp/playlist.m3u8",
+          "referer": "https://www.kanald.com.tr/"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/kanald.webp"
@@ -95,6 +109,10 @@
       "epgId": "StarTV.tr",
       "isDefaultFavorite": true,
       "streams": [
+        {
+          "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3",
+          "referer": "https://www.startv.com.tr/"
+        },
         {
           "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5",
           "referer": "https://www.startv.com.tr/"
@@ -110,6 +128,9 @@
       "epgId": "NOW.tr",
       "isDefaultFavorite": true,
       "streams": [
+        {
+          "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8"
+        },
         {
           "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
         }
@@ -139,6 +160,11 @@
       "epgId": "kanal7.tr",
       "isDefaultFavorite": true,
       "streams": [
+        {
+          "url": "https://kanal7.daioncdn.net/kanal7/kanal7.m3u8?app=f99587ad-1637-494d-8255-da35b09d17a1&ce=3",
+          "userAgent": "Mozilla/5.0",
+          "referer": "https://www.kanal7.com/"
+        },
         {
           "url": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
           "userAgent": "Mozilla/5.0",
@@ -257,11 +283,14 @@
       "name": "Diyanet TV",
       "categoryId": "ulusal",
       "order": 16,
-      "epgId": "",
+      "epgId": "DiyanetTV.tr",
       "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8"
+        },
+        {
+          "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/diyanettv.webp"
@@ -305,6 +334,10 @@
       "streams": [
         {
           "url": "http://85.117.61.84/cnnturk/index.m3u8"
+        },
+        {
+          "url": "https://live.duhnet.tv/S2/HLS_LIVE/cnnturknp/playlist.m3u8",
+          "referer": "https://www.cnnturk.com/"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/cnnturk.webp"
@@ -317,6 +350,10 @@
       "epgId": "HABERTURKTV.tr",
       "isDefaultFavorite": false,
       "streams": [
+        {
+          "url": "https://ciner.daioncdn.net/haberturktv/haberturktv.m3u8?app=c98ab0b0-50cc-495b-bb37-778e91f5ff5b&ce=3",
+          "referer": "https://www.haberturk.com/"
+        },
         {
           "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8"
         }
@@ -333,6 +370,9 @@
       "streams": [
         {
           "url": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8"
+        },
+        {
+          "url": "https://halktv.daioncdn.net/halktv/halktv.m3u8?app=web"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/halktv.webp"
@@ -345,6 +385,12 @@
       "epgId": "SOZCUTV.tr",
       "isDefaultFavorite": false,
       "streams": [
+        {
+          "url": "https://sozcutv-live.daioncdn.net/sozcutv/sozcutv.m3u8"
+        },
+        {
+          "url": "https://sozcutv.daioncdn.net/sozcutv/sozcutv.m3u8?app=web"
+        },
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8"
         }
@@ -361,6 +407,9 @@
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
+        },
+        {
+          "url": "https://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/ahaber.webp"
@@ -426,7 +475,7 @@
       "name": "KRT",
       "categoryId": "haber",
       "order": 28,
-      "epgId": "",
+      "epgId": "KRT.tr",
       "isDefaultFavorite": false,
       "streams": [
         {
@@ -459,6 +508,9 @@
       "streams": [
         {
           "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"
+        },
+        {
+          "url": "https://trt.daioncdn.net/trtspor/master.m3u8?app=web&platform=trtspor"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtspor.webp"
@@ -473,6 +525,9 @@
       "streams": [
         {
           "url": "https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor"
+        },
+        {
+          "url": "https://tv-trtspor2.medya.trt.com.tr/master.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/trtsporyildiz.webp"
@@ -487,6 +542,9 @@
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
+        },
+        {
+          "url": "https://trkvz-live.ercdn.net/asporhd/asporhd.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/aspor.webp"
@@ -501,6 +559,10 @@
       "streams": [
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8"
+        },
+        {
+          "url": "https://dogus.daioncdn.net/dmax/dmax.m3u8?ce=3&app=web",
+          "referer": "https://www.dmax.com.tr/"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/sade-tv-data/main/logos/dmax.webp"
@@ -552,7 +614,7 @@
       "name": "Dream Türk",
       "categoryId": "belgesel",
       "order": 37,
-      "epgId": "",
+      "epgId": "DreamTurk.tr",
       "isDefaultFavorite": false,
       "streams": [
         {

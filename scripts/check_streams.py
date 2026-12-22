@@ -1,102 +1,225 @@
 #!/usr/bin/env python3
+"""Checks channels.json, every stream in it and the EPG feed.
+
+    python3 scripts/check_streams.py                 everything (about a minute)
+    python3 scripts/check_streams.py --schema-only   no network, for pull requests
+    python3 scripts/check_streams.py --channel dmax  one channel
+
+Writes stream_report.md (for people, becomes the GitHub issue) and stream_report.json.
+Exit code: 0 fine, 1 a channel has no working source or the EPG is down, 2 invalid channels.json.
+
+What a result means depends on where this runs: some broadcasters refuse foreign
+countries. Such a source counts as "region", not as broken. Run it in Türkiye to know.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import io
 import json
+import re
 import sys
-import urllib.error
+import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
-DATA_FILE = Path("channels.json")
-REPORT_FILE = Path("stream_report.md")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hls_probe import BROKEN, GEO, OK, Result, probe  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_FILE = ROOT / "channels.json"
+WORKERS = 32  # They only wait for the network.
+RETRY_DELAY_SECONDS = 15
+# Ids the app keeps for itself (ChannelConfig.kt); it drops categories that use them.
+RESERVED_CATEGORIES = {"harici", "favoriler"}
 
 
-def fetch(url: str, user_agent: str | None = None, referer: str | None = None, timeout: int = 12):
-    headers = {"User-Agent": user_agent or "Mozilla/5.0"}
-    if referer:
-        headers["Referer"] = referer
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.status, resp.read(512)
+# ------------------------------------------------------------------ Schema
+
+
+def schema_errors(data: dict) -> list[str]:
+    """What the app's parser would drop or refuse, plus mistakes that are easy to make by hand."""
+    errors: list[str] = []
+    categories = [c.get("id") for c in data.get("categories", [])]
+    for identifier in categories:
+        if not identifier or categories.count(identifier) > 1 or identifier in RESERVED_CATEGORIES:
+            errors.append(f"kategori `{identifier}`: boş, tekrar eden veya ayrılmış ID")
+    for category in data.get("categories", []):
+        if not category.get("name"):
+            errors.append(f"kategori `{category.get('id')}`: adı yok")
+
+    channels = data.get("channels", [])
+    if not channels:
+        errors.append("kanal yok")
+    ids = [c.get("id") for c in channels]
+    orders = [c.get("order") for c in channels]
+    for channel in channels:
+        name = channel.get("id") or channel.get("name") or "?"
+        if not channel.get("id") or ids.count(channel["id"]) > 1:
+            errors.append(f"{name}: boş veya tekrar eden ID")
+        if not channel.get("name"):
+            errors.append(f"{name}: adı yok")
+        if channel.get("categoryId") not in categories:
+            errors.append(f"{name}: tanımsız kategori `{channel.get('categoryId')}`")
+        if not isinstance(channel.get("order"), int) or orders.count(channel["order"]) > 1:
+            errors.append(f"{name}: `order` eksik veya tekrar ediyor")
+        streams = channel.get("streams") or []
+        if not streams:
+            errors.append(f"{name}: akış yok")
+        urls = [s.get("url", "") for s in streams]
+        for stream in streams:
+            url = stream.get("url", "")
+            if urlsplit(url).scheme not in ("http", "https") or not urlsplit(url).hostname or re.search(r"\s", url):
+                errors.append(f"{name}: geçersiz adres `{url}`")
+            if urls.count(url) > 1:
+                errors.append(f"{name}: tekrar eden adres `{url}`")
+            unknown = set(stream) - {"url", "userAgent", "referer"}
+            if unknown:
+                errors.append(f"{name}: uygulamanın bilmediği alan {sorted(unknown)}")
+    return list(dict.fromkeys(errors))
+
+
+# --------------------------------------------------------------------- EPG
+
+
+def check_epg(url: str, epg_ids: set[str]) -> tuple[str | None, list[str]]:
+    """An error or None, and the EPG ids without any program in the feed."""
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(request, timeout=40) as response:
+            raw = response.read(60 * 1024 * 1024)
+        text = gzip.open(io.BytesIO(raw)).read() if raw[:2] == b"\x1f\x8b" else raw
+    except Exception as error:
+        return str(error), []
+    if b"<tv" not in text[:4096]:
+        return "geçerli XMLTV değil", []
+    now = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S").encode()
+    upcoming = {
+        channel.decode("utf-8", "ignore")
+        for attributes in re.findall(rb"<programme ([^>]*)>", text)
+        for channel, stop in [(_attribute(attributes, b"channel"), _attribute(attributes, b"stop"))]
+        # Offsets are ignored: this only has to notice a feed that ended days ago.
+        if stop[:14] > now
+    }
+    if not upcoming & epg_ids:
+        return "kanallarımız için güncel program yok", []
+    return None, sorted(epg_ids - upcoming)
+
+
+def _attribute(attributes: bytes, name: bytes) -> bytes:
+    match = re.search(name + rb'="([^"]*)"', attributes)
+    return match.group(1) if match else b""
+
+
+# ----------------------------------------------------------------- Streams
+
+
+def check_streams(channels: list[dict]) -> dict[tuple[str, int], Result]:
+    jobs = [(c["id"], i, s) for c in channels for i, s in enumerate(c["streams"])]
+
+    def run(job):
+        identifier, index, stream = job
+        return (identifier, index), probe(stream["url"], stream.get("userAgent"), stream.get("referer"))
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = dict(pool.map(run, jobs))
+        # One bad moment is not an outage: whatever failed gets a second chance a little later.
+        failed = [job for job in jobs if results[job[0], job[1]].status == BROKEN]
+        if failed:
+            time.sleep(RETRY_DELAY_SECONDS)
+            results.update(pool.map(run, failed))
+    return results
+
+
+def channel_verdict(statuses: list[str]) -> str:
+    if OK in statuses:
+        return OK
+    return GEO if GEO in statuses else BROKEN
+
+
+# ------------------------------------------------------------------ Report
+
+
+def write_report(channels, results, epg_error, epg_missing, output: Path) -> bool:
+    names = {c["id"]: c.get("name", c["id"]) for c in channels}
+    by_channel = {c["id"]: [results[c["id"], i] for i in range(len(c["streams"]))] for c in channels}
+    verdicts = {i: channel_verdict([r.status for r in rs]) for i, rs in by_channel.items()}
+
+    def lines_for(wanted):
+        for identifier, streams in by_channel.items():
+            for index, result in enumerate(streams, start=1):
+                if wanted(identifier, index, result):
+                    host = urlsplit(result.url).hostname
+                    yield f"- **{names[identifier]}** (akış #{index}, `{host}`): {result.reason}"
+
+    dead = [i for i, v in verdicts.items() if v == BROKEN]
+    region = [i for i, v in verdicts.items() if v == GEO]
+    single = [i for i, rs in by_channel.items() if len(rs) == 1]
+    insecure = [i for i, rs in by_channel.items() if any(not r.https for r in rs)]
+    alive = sum(r.status == OK for r in results.values())
+    critical = bool(dead or epg_error)
+
+    text = [
+        "## Sade TV Günlük Yayın & EPG Kontrolü",
+        f"- **Oynatılabilen akış:** {alive} / {len(results)}",
+        f"- **Çalışan kaynağı olmayan kanal:** {len(dead)}",
+        f"- **Yalnızca bölge kısıtlı kaynağı olan kanal:** {len(region)}",
+        f"- **Tek kaynaklı kanal:** {len(single)} / {len(channels)}",
+        "",
+    ]
+    sections = [
+        ("### ❌ Kritik: hiçbir kaynağı çalışmıyor", list(lines_for(lambda i, n, r: i in dead))),
+        ("### ❌ EPG", [f"- {epg_error}"] if epg_error else []),
+        ("### ⚠️ Bozuk kaynak (kanal yedekle çalışıyor)",
+         list(lines_for(lambda i, n, r: i not in dead and r.status == BROKEN))),
+        ("### 🌍 Bu ülkeden doğrulanamadı (401/403)", list(lines_for(lambda i, n, r: r.status == GEO))),
+        ("### ℹ️ Güvensiz (http) kaynak", [f"- {names[i]}" for i in insecure]),
+        ("### ℹ️ EPG verisi olmayan kanal", [f"- `{i}`" for i in epg_missing]),
+    ]
+    for title, items in sections:
+        if items:
+            text += [title, *items, ""]
+    report = "\n".join(text)
+    (output / "stream_report.md").write_text(report, encoding="utf-8")
+    (output / "stream_report.json").write_text(json.dumps({
+        "checkedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "critical": critical,
+        "epg": {"error": epg_error, "missing": epg_missing},
+        "channels": {
+            i: {"verdict": verdicts[i], "streams": [r.as_dict() for r in rs]} for i, rs in by_channel.items()
+        },
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(report)
+    return critical
 
 
 def main() -> int:
+    arguments = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    arguments.add_argument("--schema-only", action="store_true")
+    arguments.add_argument("--channel", action="append", default=[])
+    arguments.add_argument("--output", type=Path, default=ROOT)
+    options = arguments.parse_args()
+
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    broken: list[str] = []
-    geo_warnings: list[str] = []
-    ok_count = 0
+    errors = schema_errors(data)
+    if errors:
+        print("channels.json geçersiz:\n" + "\n".join(f"- {e}" for e in errors))
+        return 2
+    print(f"channels.json geçerli: {len(data['channels'])} kanal")
+    if options.schema_only:
+        return 0
 
-    cat_ids = {c["id"] for c in data.get("categories", [])}
-    seen_ids: set[str] = set()
-
-    # 1. Check EPG URL if configured
-    epg_url = (data.get("epgUrl") or "").strip()
-    if epg_url:
-        try:
-            status, chunk = fetch(epg_url, timeout=20)
-            is_gz = chunk[:2] == b"\x1f\x8b"
-            is_xml = b"<tv" in chunk or b"<?xml" in chunk
-            if not (is_gz or is_xml):
-                broken.append(f"- **EPG:** `{epg_url}` geçerli XML/GZ değil (HTTP {status})")
-        except Exception as exc:
-            broken.append(f"- **EPG:** `{epg_url}` erişilemedi ({exc})")
-
-    # 2. Check every channel & stream
-    for ch in data.get("channels", []):
-        cid = ch.get("id", "")
-        name = ch.get("name", cid or "?")
-        if not cid or cid in seen_ids:
-            broken.append(f"- **Şema ({name}):** Geçersiz veya tekrar eden kanal ID (`{cid}`)")
-        seen_ids.add(cid)
-
-        if ch.get("categoryId") not in cat_ids:
-            broken.append(f"- **Şema ({name}):** Tanımsız kategori (`{ch.get('categoryId')}`)")
-
-        streams = ch.get("streams", [])
-        if not streams:
-            broken.append(f"- **{name}:** Akış listesi boş")
-            continue
-
-        for idx, s in enumerate(streams, start=1):
-            url = (s.get("url") or "").strip()
-            if not url:
-                broken.append(f"- **{name} (akış #{idx}):** Boş URL")
-                continue
-            try:
-                status, chunk = fetch(url, s.get("userAgent"), s.get("referer"), timeout=12)
-                text = chunk.decode("utf-8", errors="ignore")
-                if "#EXTM3U" in text:
-                    ok_count += 1
-                else:
-                    broken.append(f"- **{name} (akış #{idx}):** HTTP {status} ama `#EXTM3U` yok (`{url}`)")
-            except urllib.error.HTTPError as exc:
-                if exc.code == 403:
-                    geo_warnings.append(
-                        f"- **{name} (akış #{idx}):** HTTP 403 — ABD runner bölge kilidi veya referer olabilir (`{url}`)"
-                    )
-                else:
-                    broken.append(f"- **{name} (akış #{idx}):** HTTP {exc.code} (`{url}`)")
-            except Exception as exc:
-                broken.append(f"- **{name} (akış #{idx}):** {exc} (`{url}`)")
-
-    lines = [
-        "## Sade TV Günlük Yayın & EPG Kontrolü",
-        f"- **Çalışan akış:** {ok_count}",
-        f"- **Kritik bozuk akış/EPG:** {len(broken)}",
-        f"- **403 (Geo-block/Referer uyarısı):** {len(geo_warnings)}",
-        "",
-    ]
-    if broken:
-        lines.append("### ❌ Kritik Hatalar (404 / Timeout / Geçersiz M3U)")
-        lines.extend(broken)
-        lines.append("")
-    if geo_warnings:
-        lines.append("### ⚠️ HTTP 403 Uyarıları (GitHub ABD IP'si kaynaklı olabilir)")
-        lines.extend(geo_warnings)
-        lines.append("")
-
-    report = "\n".join(lines)
-    REPORT_FILE.write_text(report, encoding="utf-8")
-    print(report)
-    return 1 if broken else 0
+    channels = [c for c in data["channels"] if not options.channel or c["id"] in options.channel]
+    if not channels:
+        print("Böyle bir kanal yok")
+        return 2
+    epg_error, epg_missing = None, []
+    if data.get("epgUrl") and not options.channel:
+        epg_error, epg_missing = check_epg(data["epgUrl"], {c["epgId"] for c in channels if c.get("epgId")})
+    return int(write_report(channels, check_streams(channels), epg_error, epg_missing, options.output))
 
 
 if __name__ == "__main__":
