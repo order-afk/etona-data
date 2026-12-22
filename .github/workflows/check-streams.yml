@@ -1,0 +1,81 @@
+name: Daily Stream & EPG Check
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # Her gün 07:00 TSİ
+  push:
+    branches: [main]
+    paths:
+      - "channels.json"
+      - "scripts/check_streams.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run stream and EPG check
+        continue-on-error: true
+        run: python3 scripts/check_streams.py
+
+      - name: Mark status
+        id: status
+        run: |
+          if grep -q "### ❌ Kritik Hatalar" stream_report.md; then
+            echo "has_broken=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_broken=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open, update, or close alert issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('stream_report.md', 'utf8');
+            const hasBroken = '${{ steps.status.outputs.has_broken }}' === 'true';
+            const title = 'Bozuk Yayın / EPG Raporu';
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+            });
+            const existing = issues.find(i => i.title === title);
+
+            if (hasBroken) {
+              if (existing) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body,
+                });
+              } else {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title,
+                  body,
+                });
+              }
+            } else if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: '✅ Tüm kritik akışlar ve EPG yeniden sağlıklı. Issue otomatik kapatılıyor.',
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                state: 'closed',
+              });
+            }
