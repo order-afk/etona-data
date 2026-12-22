@@ -1,5 +1,6 @@
 name: Daily Stream & EPG Check
 
+# Needs the network, so it never runs for a pull request: that is the QA gate in ci.yml.
 on:
   schedule:
     - cron: "0 4 * * *" # Her gün 07:00 TSİ
@@ -8,13 +9,6 @@ on:
     paths:
       - "channels.json"
       - "scripts/**"
-      - "tests/**"
-      - ".github/workflows/check-streams.yml"
-  pull_request:
-    paths:
-      - "channels.json"
-      - "scripts/**"
-      - "tests/**"
       - ".github/workflows/check-streams.yml"
   workflow_dispatch:
 
@@ -27,20 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Every app reads channels.json from main, so a mistake must not get there.
-  validate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 scripts/check_streams.py --schema-only
-      - run: python3 -m unittest discover tests
-
   check:
-    needs: validate
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
