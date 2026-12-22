@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T15:40:00Z",
+  "updatedAt": "2026-12-22T19:30:00Z",
   "epgUrl": "https://www.open-epg.com/files/turkey.xml.gz",
   "categories": [
     {
@@ -57,9 +57,6 @@
       "streams": [
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8"
-        },
-        {
-          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/atv.webp"
@@ -73,11 +70,11 @@
       "isDefaultFavorite": true,
       "streams": [
         {
-          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8"
-        },
-        {
           "url": "https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558",
           "referer": "https://www.showtv.com.tr/"
+        },
+        {
+          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/showtv.webp"
@@ -112,10 +109,6 @@
         {
           "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3",
           "referer": "https://www.startv.com.tr/"
-        },
-        {
-          "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5",
-          "referer": "https://www.startv.com.tr/"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/startv.webp"
@@ -130,9 +123,6 @@
       "streams": [
         {
           "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8"
-        },
-        {
-          "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/nowtv.webp"
@@ -402,10 +392,10 @@
       "isDefaultFavorite": false,
       "streams": [
         {
-          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
+          "url": "https://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8"
         },
         {
-          "url": "https://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8"
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/ahaber.webp"
@@ -537,10 +527,10 @@
       "isDefaultFavorite": false,
       "streams": [
         {
-          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
+          "url": "https://trkvz-live.ercdn.net/asporhd/asporhd.m3u8"
         },
         {
-          "url": "https://trkvz-live.ercdn.net/asporhd/asporhd.m3u8"
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/aspor.webp"
