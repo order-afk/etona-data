@@ -10,7 +10,8 @@ Exit code: 0 fine, 1 a channel has no working source or the EPG is down, 2 inval
 
 What a result means depends on where this runs: some broadcasters refuse foreign
 countries. Such a source counts as "region", not as broken. So does a relay whose own
-playlist loads but leads to a server that does not answer. In Türkiye, that is an outage:
+playlist loads but leads to a server that does not answer. In Türkiye nothing is blocked by
+region, so there a refusal (401, 403, 451) and a silent relay are outages:
 
     python3 scripts/check_streams.py --in-turkiye
 """
@@ -123,12 +124,15 @@ def _attribute(attributes: bytes, name: bytes) -> bytes:
 # ----------------------------------------------------------------- Streams
 
 
-def check_streams(channels: list[dict]) -> dict[tuple[str, int], Result]:
+def check_streams(channels: list[dict], in_turkiye: bool = False) -> dict[tuple[str, int], Result]:
     jobs = [(c["id"], i, s) for c in channels for i, s in enumerate(c["streams"])]
 
     def run(job):
         identifier, index, stream = job
-        return (identifier, index), probe(stream["url"], stream.get("userAgent"), stream.get("referer"))
+        result = probe(stream["url"], stream.get("userAgent"), stream.get("referer"))
+        if in_turkiye and result.status == GEO:
+            result.status = BROKEN
+        return (identifier, index), result
 
     with ThreadPoolExecutor(WORKERS) as pool:
         results = dict(pool.map(run, jobs))
@@ -215,7 +219,7 @@ def main() -> int:
     arguments = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     arguments.add_argument("--schema-only", action="store_true")
     arguments.add_argument("--channel", action="append", default=[])
-    arguments.add_argument("--in-turkiye", action="store_true", help="a silent relay is an outage, not a region block")
+    arguments.add_argument("--in-turkiye", action="store_true", help="a refusal or a silent relay is an outage, not a region block")
     arguments.add_argument("--output", type=Path, default=ROOT)
     options = arguments.parse_args()
 
@@ -235,7 +239,7 @@ def main() -> int:
     epg_error, epg_missing = None, []
     if data.get("epgUrl") and not options.channel:
         epg_error, epg_missing = check_epg(data["epgUrl"], {c["epgId"] for c in channels if c.get("epgId")})
-    results = check_streams(channels)
+    results = check_streams(channels, options.in_turkiye)
     if not options.in_turkiye:
         region_blocked_relays(results)
     return int(write_report(channels, results, epg_error, epg_missing, options.output))

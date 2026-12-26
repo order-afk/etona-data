@@ -1,14 +1,19 @@
+import contextlib
 import copy
+import io
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import check_streams  # noqa: E402
 from check_repo import (HTTP_ALLOWED, PROVENANCE_HEADING, RAW_BASE, catalog_errors, logo_errors,  # noqa: E402
                         old_name_lines, provenance_errors, webp_size)
+from hls_probe import BROKEN, GEO, OK, Result  # noqa: E402
 
 OLD = "sade" + "-tv-data"  # In two parts, or the check would find this file.
 
@@ -132,6 +137,31 @@ class CatalogTest(unittest.TestCase):
         for wrong in ([rows[0]], [*rows, rows[1]], [*rows, "| `b` | 1 | `https://z/1` | gone |"],
                       [rows[0], "| `a` | 2 | `https://y/2` |  |"], [rows[0], "| `a` | 2 | `https://y/other` | old |"]):
             self.assertTrue(errors(*wrong), wrong)
+
+
+class InTurkiyeTest(unittest.TestCase):
+    def run_check(self, results, *flags):
+        """Exit code and verdict for KRT, if its only source, a relay, gives these results in turn."""
+        with (tempfile.TemporaryDirectory() as folder,
+              mock.patch.object(check_streams, "probe", side_effect=results) as probe,
+              mock.patch.object(check_streams, "RETRY_DELAY_SECONDS", 0),
+              mock.patch.object(sys, "argv", ["check_streams.py", "--channel", "krt", "--output", folder, *flags]),
+              contextlib.redirect_stdout(io.StringIO())):
+            code = check_streams.main()
+            report = json.loads((Path(folder) / "stream_report.json").read_text(encoding="utf-8"))
+        return code, report["channels"]["krt"]["verdict"], probe.call_count
+
+    def test_a_refused_or_silent_relay_is_an_outage_only_in_turkiye(self):
+        url = "https://raw.githubusercontent.com/a/b/krt.m3u8"
+        refused = Result(url=url, status=GEO, reason="variant: HTTP 403")
+        silent = Result(url=url, status=BROKEN, reason="variant: timed out", unreachable_part="variant")
+        for result, attempts_abroad in ((refused, 1), (silent, 2)):
+            def copies():
+                return [copy.copy(result), copy.copy(result)]
+            self.assertEqual((0, GEO, attempts_abroad), self.run_check(copies()), result.reason)
+            self.assertEqual((1, BROKEN, 2), self.run_check(copies(), "--in-turkiye"), result.reason)
+        # One bad moment is not an outage in Türkiye either.
+        self.assertEqual((0, OK, 2), self.run_check([copy.copy(refused), Result(url=url, status=OK)], "--in-turkiye"))
 
 
 class OldNameTest(unittest.TestCase):
