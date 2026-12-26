@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# QA gate: unit tests, channels.json, logos and repository hygiene.
+# QA gate: unit tests, channels.json, SOURCES.md, logos and repository hygiene.
 #
 #   ./scripts/qa-gate.sh
 #
@@ -54,6 +54,8 @@ PYTHON
 
 check 'Python files compile' python3 -m py_compile scripts/*.py tests/*.py
 check 'channels.json' python3 scripts/check_streams.py --schema-only
+check 'fields, search names, hosts and https' python3 scripts/check_repo.py catalog
+check 'SOURCES.md covers every stream' python3 scripts/check_repo.py provenance
 check 'logos' python3 scripts/check_repo.py logos
 check "no trace of the repository's old name" python3 scripts/check_repo.py old-name
 check 'unit tests' unit_tests

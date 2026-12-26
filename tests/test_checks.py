@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_streams import channel_verdict, schema_errors  # noqa: E402
-from hls_probe import BROKEN, GEO, OK, probe  # noqa: E402
+from check_streams import channel_verdict, region_blocked_relays, schema_errors  # noqa: E402
+from hls_probe import BROKEN, GEO, OK, Result, probe  # noqa: E402
 
 TS = (b"\x47" + b"\x00" * 187) * 4
 
@@ -32,6 +32,8 @@ class Server(BaseHTTPRequestHandler):
         name = path.strip("/").split("/")[0]
         if name == "forbidden" or (name == "locked" and path.endswith(".ts")):
             return self.answer(401 if name == "locked" else 403)
+        if name == "relay":  # Loads, but leads to a server that does not answer.
+            return self.answer(200, b"#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nhttp://127.0.0.1:1/x.m3u8\n")
         if name in ("moved", "loop"):
             return self.answer(302, location="/good3/master.m3u8" if name == "moved" else self.path)
         if name == "hangup":
@@ -131,6 +133,17 @@ class ProbeTest(unittest.TestCase):
     def test_referer_is_sent_with_every_request(self):
         self.assertEqual(GEO, self.check("referer").status)
         self.assertEqual(OK, self.check("referer", referer="https://tv.example/").status)
+
+    def test_silence_behind_a_relay_is_a_region_warning_but_a_lost_relay_is_not(self):
+        silent, gone = self.check("relay"), self.check("missing", "x.m3u8")
+        self.assertEqual((BROKEN, "variant"), (silent.status, silent.unreachable_part))
+        self.assertEqual((BROKEN, None), (gone.status, gone.unreachable_part))
+        relay = "https://raw.githubusercontent.com/a/b/x.m3u8"
+        for url, part, expected in ((relay, "variant", GEO), (relay, "segment", GEO), (relay, "playlist", BROKEN),
+                                    (relay, None, BROKEN), ("https://tv.example/x.m3u8", "variant", BROKEN)):
+            result = Result(url=url, unreachable_part=part)
+            region_blocked_relays({("a", 0): result})
+            self.assertEqual(expected, result.status, (url, part))
 
     def test_channel_lives_as_long_as_one_source_does(self):
         self.assertEqual(OK, channel_verdict([BROKEN, GEO, OK]))

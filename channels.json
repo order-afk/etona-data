@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T19:30:00Z",
+  "updatedAt": "2026-12-26T12:00:00Z",
   "epgUrl": "https://www.open-epg.com/files/turkey.xml.gz",
   "categories": [
     {
@@ -33,6 +33,10 @@
     {
       "id": "trt1",
       "name": "TRT 1",
+      "aliases": [
+        "TRT1",
+        "TRT Bir"
+      ],
       "categoryId": "ulusal",
       "order": 1,
       "epgId": "TRT1.tr",
@@ -50,6 +54,9 @@
     {
       "id": "atv",
       "name": "ATV",
+      "aliases": [
+        "a tv"
+      ],
       "categoryId": "ulusal",
       "order": 2,
       "epgId": "atv.tr",
@@ -64,6 +71,12 @@
     {
       "id": "showtv",
       "name": "Show TV",
+      "aliases": [
+        "ShowTV",
+        "Show",
+        "Şov TV",
+        "Sov TV"
+      ],
       "categoryId": "ulusal",
       "order": 3,
       "epgId": "ShowTV.tr",
@@ -82,6 +95,9 @@
     {
       "id": "kanald",
       "name": "Kanal D",
+      "aliases": [
+        "KanalD"
+      ],
       "categoryId": "ulusal",
       "order": 4,
       "epgId": "KanalD.tr",
@@ -101,6 +117,10 @@
     {
       "id": "startv",
       "name": "Star TV",
+      "aliases": [
+        "StarTV",
+        "Star"
+      ],
       "categoryId": "ulusal",
       "order": 5,
       "epgId": "StarTV.tr",
@@ -116,6 +136,13 @@
     {
       "id": "nowtv",
       "name": "NOW",
+      "aliases": [
+        "NOW TV",
+        "NOWTV",
+        "FOX",
+        "FOX TV",
+        "FOX Türkiye"
+      ],
       "categoryId": "ulusal",
       "order": 6,
       "epgId": "NOW.tr",
@@ -130,6 +157,10 @@
     {
       "id": "tv8",
       "name": "TV8",
+      "aliases": [
+        "TV 8",
+        "TV Sekiz"
+      ],
       "categoryId": "ulusal",
       "order": 7,
       "epgId": "TV8.tr",
@@ -145,6 +176,11 @@
     {
       "id": "kanal7",
       "name": "Kanal 7",
+      "aliases": [
+        "Kanal7",
+        "Kanal Yedi",
+        "K7"
+      ],
       "categoryId": "ulusal",
       "order": 8,
       "epgId": "kanal7.tr",
@@ -171,6 +207,11 @@
     {
       "id": "tv360",
       "name": "360 TV",
+      "aliases": [
+        "360",
+        "TV360",
+        "360TV"
+      ],
       "categoryId": "ulusal",
       "order": 9,
       "epgId": "360.tr",
@@ -186,6 +227,10 @@
     {
       "id": "beyaztv",
       "name": "Beyaz TV",
+      "aliases": [
+        "BeyazTV",
+        "Beyaz"
+      ],
       "categoryId": "ulusal",
       "order": 10,
       "epgId": "BeyazTV.tr",
@@ -201,6 +246,11 @@
     {
       "id": "a2tv",
       "name": "A2 TV",
+      "aliases": [
+        "A2",
+        "A2TV",
+        "A 2"
+      ],
       "categoryId": "ulusal",
       "order": 11,
       "epgId": "A2.tr",
@@ -215,6 +265,10 @@
     {
       "id": "cnbce",
       "name": "CNBC-e",
+      "aliases": [
+        "CNBCE",
+        "CNBC e"
+      ],
       "categoryId": "ulusal",
       "order": 12,
       "epgId": "CNBCE.tr",
@@ -229,6 +283,11 @@
     {
       "id": "trtturk",
       "name": "TRT Türk",
+      "aliases": [
+        "TRT Turk",
+        "TRTTürk",
+        "TRT Int"
+      ],
       "categoryId": "ulusal",
       "order": 13,
       "epgId": "TRTTurk.tr",
@@ -243,6 +302,10 @@
     {
       "id": "trtavaz",
       "name": "TRT Avaz",
+      "aliases": [
+        "TRTAvaz",
+        "Avaz"
+      ],
       "categoryId": "ulusal",
       "order": 14,
       "epgId": "TRTAvaz.tr",
@@ -257,6 +320,14 @@
     {
       "id": "trtkurdi",
       "name": "TRT Kurdî",
+      "aliases": [
+        "TRT Kurdi",
+        "TRTKurdi",
+        "TRT Kürtçe",
+        "TRT Kurtce",
+        "TRT 6",
+        "TRT Şeş"
+      ],
       "categoryId": "ulusal",
       "order": 15,
       "epgId": "TRTKurdi.tr",
@@ -271,6 +342,10 @@
     {
       "id": "diyanettv",
       "name": "Diyanet TV",
+      "aliases": [
+        "DiyanetTV",
+        "Diyanet"
+      ],
       "categoryId": "ulusal",
       "order": 16,
       "epgId": "DiyanetTV.tr",
@@ -288,6 +363,10 @@
     {
       "id": "ntv",
       "name": "NTV",
+      "aliases": [
+        "N TV",
+        "NTV Haber"
+      ],
       "categoryId": "haber",
       "order": 17,
       "epgId": "NTV.tr",
@@ -303,6 +382,10 @@
     {
       "id": "trthaber",
       "name": "TRT Haber",
+      "aliases": [
+        "TRTHaber",
+        "TRT News"
+      ],
       "categoryId": "haber",
       "order": 18,
       "epgId": "TRTHaber.tr",
@@ -317,6 +400,12 @@
     {
       "id": "cnnturk",
       "name": "CNN Türk",
+      "aliases": [
+        "CNN Turk",
+        "CNNTürk",
+        "CNNTurk",
+        "CNN"
+      ],
       "categoryId": "haber",
       "order": 19,
       "epgId": "CNNTurk.tr",
@@ -331,6 +420,13 @@
     {
       "id": "haberturk",
       "name": "Habertürk",
+      "aliases": [
+        "Haberturk",
+        "Habertürk TV",
+        "Haberturk TV",
+        "Haber Türk",
+        "HT"
+      ],
       "categoryId": "haber",
       "order": 20,
       "epgId": "HABERTURKTV.tr",
@@ -349,6 +445,10 @@
     {
       "id": "halktv",
       "name": "Halk TV",
+      "aliases": [
+        "HalkTV",
+        "Halk"
+      ],
       "categoryId": "haber",
       "order": 21,
       "epgId": "HalkTV.tr",
@@ -366,6 +466,13 @@
     {
       "id": "sozcutv",
       "name": "Sözcü TV",
+      "aliases": [
+        "Sozcu TV",
+        "SozcuTV",
+        "Sözcü",
+        "SZC TV",
+        "SZC"
+      ],
       "categoryId": "haber",
       "order": 22,
       "epgId": "SOZCUTV.tr",
@@ -386,6 +493,9 @@
     {
       "id": "ahaber",
       "name": "A Haber",
+      "aliases": [
+        "AHaber"
+      ],
       "categoryId": "haber",
       "order": 23,
       "epgId": "AHaber.tr",
@@ -403,6 +513,13 @@
     {
       "id": "tv24",
       "name": "24 TV",
+      "aliases": [
+        "24",
+        "TV24",
+        "TV 24",
+        "Kanal 24",
+        "24 Haber"
+      ],
       "categoryId": "haber",
       "order": 24,
       "epgId": "24.tr",
@@ -417,6 +534,10 @@
     {
       "id": "tgrthaber",
       "name": "TGRT Haber",
+      "aliases": [
+        "TGRTHaber",
+        "TGRT"
+      ],
       "categoryId": "haber",
       "order": 25,
       "epgId": "TGRTHaber.tr",
@@ -431,6 +552,10 @@
     {
       "id": "bloomberght",
       "name": "Bloomberg HT",
+      "aliases": [
+        "BloombergHT",
+        "Bloomberg"
+      ],
       "categoryId": "haber",
       "order": 26,
       "epgId": "BloombergHT.tr",
@@ -445,6 +570,12 @@
     {
       "id": "ekoturk",
       "name": "Ekotürk",
+      "aliases": [
+        "Ekoturk",
+        "Eko Türk",
+        "Ekotürk TV",
+        "Ekoturk TV"
+      ],
       "categoryId": "haber",
       "order": 27,
       "epgId": "Ekoturk.tr",
@@ -459,6 +590,10 @@
     {
       "id": "krt",
       "name": "KRT",
+      "aliases": [
+        "KRT TV",
+        "KRT Haber"
+      ],
       "categoryId": "haber",
       "order": 28,
       "epgId": "KRT.tr",
@@ -473,6 +608,11 @@
     {
       "id": "flashhaber",
       "name": "Flash Haber",
+      "aliases": [
+        "FlashHaber",
+        "Flash TV",
+        "Flash"
+      ],
       "categoryId": "haber",
       "order": 29,
       "epgId": "FlashHaber.tr",
@@ -487,6 +627,9 @@
     {
       "id": "trtspor",
       "name": "TRT Spor",
+      "aliases": [
+        "TRTSpor"
+      ],
       "categoryId": "spor",
       "order": 30,
       "epgId": "TRTSpor.tr",
@@ -504,6 +647,12 @@
     {
       "id": "trtsporyildiz",
       "name": "TRT Spor Yıldız",
+      "aliases": [
+        "TRT Spor Yildiz",
+        "TRT Yıldız",
+        "TRT Yildiz",
+        "TRT Spor 2"
+      ],
       "categoryId": "spor",
       "order": 31,
       "epgId": "TRTSporYildiz.tr",
@@ -521,6 +670,9 @@
     {
       "id": "aspor",
       "name": "A Spor",
+      "aliases": [
+        "ASpor"
+      ],
       "categoryId": "spor",
       "order": 32,
       "epgId": "ASpor.tr",
@@ -538,6 +690,10 @@
     {
       "id": "dmax",
       "name": "DMAX",
+      "aliases": [
+        "D Max",
+        "DMAX Türkiye"
+      ],
       "categoryId": "belgesel",
       "order": 33,
       "epgId": "DMAX.tr",
@@ -552,6 +708,9 @@
     {
       "id": "trtbelgesel",
       "name": "TRT Belgesel",
+      "aliases": [
+        "TRTBelgesel"
+      ],
       "categoryId": "belgesel",
       "order": 34,
       "epgId": "TRTBelgesel.tr",
@@ -566,6 +725,11 @@
     {
       "id": "trt2",
       "name": "TRT 2",
+      "aliases": [
+        "TRT2",
+        "TRT İki",
+        "TRT Iki"
+      ],
       "categoryId": "belgesel",
       "order": 35,
       "epgId": "TRT2.tr",
@@ -580,6 +744,10 @@
     {
       "id": "trtmuzik",
       "name": "TRT Müzik",
+      "aliases": [
+        "TRT Muzik",
+        "TRTMüzik"
+      ],
       "categoryId": "belgesel",
       "order": 36,
       "epgId": "TRTMuzik.tr",
@@ -594,6 +762,11 @@
     {
       "id": "dreamturk",
       "name": "Dream Türk",
+      "aliases": [
+        "Dream Turk",
+        "DreamTürk",
+        "Dream TV"
+      ],
       "categoryId": "belgesel",
       "order": 37,
       "epgId": "DreamTurk.tr",
@@ -608,6 +781,10 @@
     {
       "id": "trtcocuk",
       "name": "TRT Çocuk",
+      "aliases": [
+        "TRT Cocuk",
+        "TRTÇocuk"
+      ],
       "categoryId": "cocuk",
       "order": 38,
       "epgId": "TRTCocuk.tr",
@@ -622,6 +799,11 @@
     {
       "id": "minikacocuk",
       "name": "Minika Çocuk",
+      "aliases": [
+        "Minika Cocuk",
+        "MinikaÇocuk",
+        "Minika"
+      ],
       "categoryId": "cocuk",
       "order": 39,
       "epgId": "MinikaCocuk.tr",
@@ -636,6 +818,9 @@
     {
       "id": "minikago",
       "name": "MinikaGO",
+      "aliases": [
+        "Minika Go"
+      ],
       "categoryId": "cocuk",
       "order": 40,
       "epgId": "MinikaGO.tr",
@@ -650,6 +835,11 @@
     {
       "id": "trtdiyanetcocuk",
       "name": "TRT Diyanet Çocuk",
+      "aliases": [
+        "TRT Diyanet Cocuk",
+        "Diyanet Çocuk",
+        "Diyanet Cocuk"
+      ],
       "categoryId": "cocuk",
       "order": 41,
       "epgId": "TRTDiyanetCocuk.tr",
@@ -660,6 +850,214 @@
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtdiyanetcocuk.webp"
+    },
+    {
+      "id": "tv2",
+      "name": "TV2",
+      "aliases": [
+        "TV 2",
+        "teve2",
+        "teve 2",
+        "tv iki"
+      ],
+      "categoryId": "ulusal",
+      "order": 42,
+      "epgId": "TV2.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://demiroren.daioncdn.net/teve2/teve2.m3u8?ce=3&app=6aab838a-437e-4a1b-bbd0-e30f79cdbbbd",
+          "referer": "https://www.tv2.com.tr/"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/tv2.webp"
+    },
+    {
+      "id": "showturk",
+      "name": "Show Türk",
+      "aliases": [
+        "Show Turk",
+        "ShowTürk",
+        "ShowTurk"
+      ],
+      "categoryId": "ulusal",
+      "order": 43,
+      "epgId": "SHOWTURK.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://ciner.daioncdn.net/showturk/showturk.m3u8?app=web"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/showturk.webp"
+    },
+    {
+      "id": "trtgenc",
+      "name": "TRT Genç",
+      "aliases": [
+        "TRT Genc",
+        "TRTGenç"
+      ],
+      "categoryId": "ulusal",
+      "order": 44,
+      "epgId": "TRTGenc.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://tv-trtgenc.medya.trt.com.tr/master.m3u8"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtgenc.webp"
+    },
+    {
+      "id": "tvnet",
+      "name": "TVNET",
+      "aliases": [
+        "TV Net"
+      ],
+      "categoryId": "haber",
+      "order": 45,
+      "epgId": "TVNet.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://tvnet-live.lg.mncdn.com/tvnet-live/tvnet/playlist.m3u8"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/tvnet.webp"
+    },
+    {
+      "id": "trtworld",
+      "name": "TRT World",
+      "aliases": [
+        "TRTWorld",
+        "TRT İngilizce",
+        "TRT Ingilizce"
+      ],
+      "categoryId": "haber",
+      "order": 46,
+      "epgId": "TRTWorld.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8"
+        },
+        {
+          "url": "https://trt.daioncdn.net/trtworld/master.m3u8?app=web"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trtworld.webp"
+    },
+    {
+      "id": "ciftcitv",
+      "name": "Çiftçi TV",
+      "aliases": [
+        "Ciftci TV",
+        "ÇiftçiTV",
+        "CiftciTV"
+      ],
+      "categoryId": "belgesel",
+      "order": 47,
+      "epgId": "CIFTCITV.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/ciftcitv.webp"
+    },
+    {
+      "id": "powerturk",
+      "name": "PowerTürk TV",
+      "aliases": [
+        "PowerTurk TV",
+        "Power Türk",
+        "Power Turk",
+        "PowerTürk"
+      ],
+      "categoryId": "belgesel",
+      "order": 48,
+      "epgId": "PowerTurk.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/powerturk.webp"
+    },
+    {
+      "id": "powertv",
+      "name": "Power TV",
+      "aliases": [
+        "PowerTV",
+        "Power"
+      ],
+      "categoryId": "belgesel",
+      "order": 49,
+      "epgId": "PowerTV.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/powertv.webp"
+    },
+    {
+      "id": "powerdance",
+      "name": "Power Dance",
+      "aliases": [
+        "PowerDance",
+        "Power Dance TV"
+      ],
+      "categoryId": "belgesel",
+      "order": 50,
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://livetv.powerapp.com.tr/dance/dance.smil/playlist.m3u8"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/powerdance.webp"
+    },
+    {
+      "id": "powerturkakustik",
+      "name": "PowerTürk Akustik",
+      "aliases": [
+        "PowerTurk Akustik",
+        "Power Türk Akustik",
+        "Power Turk Akustik"
+      ],
+      "categoryId": "belgesel",
+      "order": 51,
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/powerturkakustik.webp"
+    },
+    {
+      "id": "trteba",
+      "name": "TRT EBA",
+      "aliases": [
+        "TRTEBA",
+        "EBA",
+        "EBA TV"
+      ],
+      "categoryId": "cocuk",
+      "order": 52,
+      "epgId": "TRTEba.tr",
+      "isDefaultFavorite": false,
+      "streams": [
+        {
+          "url": "https://tv-e-okul01.medya.trt.com.tr/master.m3u8"
+        }
+      ],
+      "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trteba.webp"
     }
   ]
 }

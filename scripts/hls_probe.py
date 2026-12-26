@@ -38,6 +38,7 @@ class Result:
     url: str
     status: str = BROKEN
     reason: str = ""
+    unreachable_part: str | None = None  # What got no answer at all: "playlist", "variant" or "segment".
     https: bool = False
     redirected_to: str | None = None
     startup_ms: int | None = None
@@ -54,9 +55,9 @@ class Result:
 
 
 class ProbeError(Exception):
-    def __init__(self, reason: str, status: str = BROKEN):
+    def __init__(self, reason: str, status: str = BROKEN, unreachable_part: str | None = None):
         super().__init__(reason)
-        self.status = status
+        self.status, self.unreachable_part = status, unreachable_part
 
 
 class _Client:
@@ -96,7 +97,10 @@ class _Client:
         except ssl.SSLError as error:
             self.close()
             raise ProbeError(f"{what}: TLS ({error.reason})") from None
-        except (http.client.HTTPException, OSError, ValueError) as error:
+        except OSError as error:
+            self.close()
+            raise ProbeError(f"{what}: {error or type(error).__name__}", unreachable_part=what) from None
+        except (http.client.HTTPException, ValueError) as error:
             self.close()
             raise ProbeError(f"{what}: {error or type(error).__name__}") from None
         raise ProbeError(f"{what}: çok fazla yönlendirme")
@@ -227,6 +231,7 @@ def probe(
         result.status = OK
     except ProbeError as error:
         result.status, result.reason = error.status, str(error)
+        result.unreachable_part = error.unreachable_part
     except Exception as error:  # A checker that crashes on odd input would hide all other results.
         result.reason = f"{type(error).__name__}: {error}"
     return result
