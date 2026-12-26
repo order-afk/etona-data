@@ -1,52 +1,167 @@
 # etona-data
 
-The channel list that the Etona app downloads. The app reads `channels.json` from `main`
-at start, so **a merge to `main` reaches every device** without an app update.
+[Etona](https://github.com/order-afk/Etona) uygulamasının kanal listesi: Türkçe TV kanalları,
+yayın adresleri, logolar ve yayın akışı (EPG) adresi. Bu depo video barındırmaz.
 
-| File | Purpose |
+Uygulama `channels.json` dosyasını açılışta `main` dalından okur. **`main` dalına giren her
+değişiklik, uygulama güncellemesi olmadan bütün cihazlara ulaşır.**
+
+## Katalog
+
+26 Aralık 2026 itibarıyla `channels.json`: 52 kanal, 67 yayın adresi, 5 kategori.
+
+| Kategori | Kimlik | Kanal |
+|---|---|---|
+| Ulusal | `ulusal` | 19 |
+| Haber | `haber` | 15 |
+| Spor | `spor` | 3 |
+| Belgesel & Yaşam | `belgesel` | 10 |
+| Çocuk | `cocuk` | 5 |
+
+* **Arama:** Bütün kanallarda `aliases` var: Türkçe karaktersiz yazım, kısaltma, eski ad.
+* **EPG:** Kaynak, [open-epg.com](https://www.open-epg.com/files/turkey.xml.gz) XMLTV dosyası.
+  50 kanal eşleşti; Power Dance ve PowerTürk Akustik bu kaynakta yok.
+* **Logolar:** `logos/<id>.webp`, en fazla 160x160. Kanal 7 ve Bloomberg HT dışındakiler saydam.
+* **Yedek:** 13 kanalın birden fazla kaynağı var, 39 kanalın tek kaynağı var.
+
+## Kaynak politikası
+
+* Yalnızca şifresiz ve herkese açık HLS yayınları eklenir; tercih yayıncının kendi adresidir.
+* Korsan yayın, ücretli TV yayını, DRM'li veya süresi dolan imzalı adres eklenmez.
+* Her adresin kökeni [`SOURCES.md`](SOURCES.md) içinde yazar. Denenip eklenmeyenler de oradadır.
+
+Bu kurallardan eski, belgelenmiş istisnalar. Yenileri için örnek değildir:
+
+| Kanal | İstisna |
 |---|---|
-| `channels.json` | Categories, channels, stream addresses in order of preference, EPG address |
-| `logos/` | Channel logos (WebP, `<id>.webp`, transparent, longest side 160) |
-| `SOURCES.md` | Where each address comes from and how far it was verified |
-| `scripts/check_repo.py` | Offline rules for the list, `SOURCES.md` and the logos |
-| `scripts/check_streams.py` | Checks the file, every stream and the EPG |
-| `scripts/qa-gate.sh` | Offline checks: unit tests, `channels.json`, logos, leftovers |
-| `.github/workflows/ci.yml` | Runs the QA gate on every pull request and on `main` |
-| `.github/workflows/check-streams.yml` | Checks streams and EPG daily and after a change on `main` |
+| CNN Türk | Tek kaynağı HTTPS kullanmayan (`http://`) çıplak bir IP adresi; işleteni bilinmiyor |
+| KRT, DMAX | Tek kaynakları, üçüncü bir kişinin GitHub deposundaki aktarıcı |
+| Sözcü TV | 3. kaynağı aynı depodaki aktarıcı |
+| Habertürk | 2. kaynağı bir haber sitesinin aktarıcısı |
 
-## Changing a stream
+26 Aralık 2026'da Türkiye'den yapılan denetimde KRT, DMAX ve Sözcü TV aktarıcıları HTTP 403
+verdi. Bazı eski adreslerin kime ait olduğu da doğrulanmadı; `SOURCES.md` bunları belirtir.
+
+## Dosyalar
+
+| Dosya | Görevi |
+|---|---|
+| `channels.json` | Kategoriler, kanallar, tercih sırasıyla yayın adresleri, EPG adresi |
+| `logos/` | Kanal logoları |
+| `SOURCES.md` | Her adresin kökeni ve doğrulama durumu (İngilizce) |
+| `scripts/qa-gate.sh` | Çevrimdışı denetimlerin tamamı |
+| `scripts/check_repo.py` | Liste, köken ve logo kuralları |
+| `scripts/check_streams.py`, `scripts/hls_probe.py` | Canlı yayın ve EPG denetimi |
+| `scripts/sync_logos.py` | Logoyu indirir, küçültür, WebP yapar |
+| `tests/` | Birim testleri |
+| `.github/workflows/ci.yml` | QA gate: her pull request'te ve `main` dalında |
+| `.github/workflows/check-streams.yml` | Canlı denetim: her gün; ayrıca `main` dalında liste veya betikler değişince |
+
+## Veri biçimi
+
+```json
+{
+  "id": "trt1",
+  "name": "TRT 1",
+  "aliases": ["TRT1", "TRT Bir"],
+  "categoryId": "ulusal",
+  "order": 1,
+  "epgId": "TRT1.tr",
+  "isDefaultFavorite": true,
+  "streams": [{ "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8" }],
+  "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/trt1.webp"
+}
+```
+
+| Nesne | Zorunlu | İsteğe bağlı |
+|---|---|---|
+| Kök | `version`, `updatedAt`, `epgUrl`, `categories`, `channels` | – |
+| Kategori | `id`, `name`, `order` | – |
+| Kanal | `id`, `name`, `categoryId`, `order`, `isDefaultFavorite`, `streams`, `logo` | `epgId`, `aliases` |
+| Yayın | `url` | `userAgent`, `referer` |
+
+* `id` yalnızca `a-z` ve `0-9` içerir ve yayımlandıktan sonra değişmez.
+* `streams` sırası önemlidir: uygulama ilk adresle başlar, çalışmazsa sonrakine geçer.
+* Bir `aliases` değeri yalnızca bir kanala ait olabilir.
+* Eski sürümler de bu dosyayı okur: zorunlu alanlar silinmez, adları değişmez. Yeni alan
+  yalnızca isteğe bağlı olarak eklenir.
+
+## Denetimler
+
+Çevrimdışı; Python 3 ve git yeter:
 
 ```bash
-python3 scripts/check_streams.py --channel trt1
 ./scripts/qa-gate.sh
 ```
 
-Order matters: the app starts with the first stream and moves down when one fails. It tries
-a stream that has just failed last for a few minutes, then returns to the preferred order.
-A stream may carry `userAgent` and `referer`. Give every channel two *independent*
-addresses if there are two. Two addresses on the same host fail together, and an address
-that does not work makes the viewer wait, so do not add one just to have a second.
+Şunları reddeder:
 
-The QA gate refuses:
+* bir kanalda aynı sunucu adına giden iki yayın
+* `scripts/check_repo.py` içindeki `HTTP_ALLOWED` dışında `http://` adresi
+* bilinmeyen alan, yanlış tür, iki kez kullanılan kimlik, ad, sıra, EPG kimliği veya `aliases`
+* logosu olmayan kanal, kanalı olmayan logo
+* `SOURCES.md` sonundaki tabloda numarası, adresi ve kökeniyle yer almayan yayın
+* deponun eski adının "Geçmiş" bölümü dışında kullanılması
 
-* two streams of one channel on the same host
-* plain `http://`, except the addresses in `HTTP_ALLOWED` in `scripts/check_repo.py`
-* unknown fields, wrong types, and an id, name, order or EPG id that is used twice
-* a channel without its own logo, and a logo without a channel
-* a stream that is not in the last table of `SOURCES.md` with its number, address and origin
+Canlı yayınlar ve EPG; internet gerekir, pull request'i engellemez:
 
-Fields that apps need are never renamed, removed or added; new ones are optional. `epgId` may
-be left out if the EPG feed does not have the channel. `aliases` holds other spellings to search
-for (without Turkish letters, abbreviations, former names). Each belongs to one channel only.
+```bash
+python3 scripts/check_streams.py
+```
 
-## Reading the daily report
+Tek kanal:
 
-The check follows each stream down to its media: master playlist, variant, a segment near
-the live edge, and whether the playlist moves on.
+```bash
+python3 scripts/check_streams.py --channel trt1
+```
 
-* **❌ Kritik** – no source of the channel works. An issue is opened.
-* **⚠️ Bozuk kaynak** – one source is down, the channel plays from another.
-* **🌍 Uyarı: bu ülkeden doğrulanamadı** – refused with 401/403, or a relay (KRT, DMAX) opens but
-  the server behind it does not answer. Never counts as an outage. GitHub's servers are outside
-  Türkiye, so this usually is a country restriction. Only a check from a connection in
-  Türkiye tells.
+Türkiye'deki bir bağlantıdan:
+
+```bash
+python3 scripts/check_streams.py --in-turkiye
+```
+
+Denetim, oynatıcı gibi ilerler: ana liste, kalite listesi, canlı uca yakın bir video parçası ve
+listenin ilerleyip ilerlemediği. Sonuçlar `stream_report.md` ve `stream_report.json` dosyalarına
+yazılır.
+
+* **❌ Kritik:** kanalın hiçbir kaynağı çalışmıyor veya EPG alınamıyor. Günlük denetim issue açar.
+* **⚠️ Bozuk kaynak:** kanal başka bir kaynaktan çalışıyor.
+* **🌍 Bölge uyarısı:** kaynak 401, 403 veya 451 verdi ya da aktarıcının arkasındaki sunucu
+  yanıtsız. GitHub sunucuları Türkiye dışında olduğundan arıza sayılmaz. `--in-turkiye` ile
+  bunlar da arıza sayılır.
+
+## Katkı
+
+1. Yayının yayıncıya ait olduğunu doğrulayın: resmî canlı yayın sayfası veya kendi alan adı.
+2. `channels.json` içinde kanalı ekleyin veya düzeltin. İkinci adres ancak farklı bir sunucudaysa
+   ve çalışıyorsa eklenir; çalışmayan yedek izleyiciyi bekletir.
+3. `epgId` değerini EPG dosyasından alın. Kanal orada yoksa alanı yazmayın.
+4. Yeni logo için `logo` alanına görselin adresini yazıp `python3 scripts/sync_logos.py`
+   çalıştırın (Pillow gerekir). Görseli `logos/` içine kaydeder ve alanı düzeltir.
+5. Adresi ve kökenini `SOURCES.md` sonundaki tabloya ekleyin.
+6. Kanalı `--channel <id>` ile canlı denetleyin, ardından `./scripts/qa-gate.sh` çalıştırın.
+7. Pull request'te denetimi hangi ülkeden yaptığınızı belirtin.
+
+## Geçmiş
+
+Bu depo eskiden `sade-tv-data` adını taşıyordu. Eski Sade TV kurulumları listeyi GitHub'ın
+yönlendirmesiyle almaya devam eder. Bu yüzden eski adla yeni bir depo açılmamalıdır.
+
+## Lisans ve Üçüncü Parti Hakları
+
+Betikler, testler, belgeler, veri şeması ve derlenen kanal bilgileri
+[MIT Lisansı](LICENSE) ile sunulur.
+
+MIT Lisansı şunları **kapsamaz**; hakları sahiplerine aittir:
+
+* `logos/` altındaki yayıncı logoları, kanal adları ve markalar
+* `channels.json` içinden bağlantı verilen canlı yayınlar ve içerikleri
+* harici EPG kaynağının program verileri
+
+Kanalların burada yer alması, yayıncılarla bir bağ veya onay olduğu anlamına gelmez.
+
+Hak sahibiyseniz ve bir logonun ya da bağlantının kaldırılmasını veya düzeltilmesini
+istiyorsanız [issue açın](https://github.com/order-afk/etona-data/issues). Kanalın adını, ilgili
+adresi veya dosyayı ve talebinizi yazmanız yeterlidir. Issue'lar herkese açıktır; kişisel bilgi
+eklemeyin.
