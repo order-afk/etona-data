@@ -11,8 +11,9 @@ ATV, Show TV, Star TV, NOW, A Haber, A Spor, A2, Minika and CNBC-e were looked a
 from the USA later that day, when ATV had failed in Türkiye with read timeouts. Changes that
 came out of it have **not** been run in Türkiye yet.
 
-On 2026-12-26, eleven channels were added, checked from a data centre in the USA only (see
-"Added on 2026-12-26").
+On 2026-12-26, eleven channels were added (see "Added on 2026-12-26"). They passed in the USA and
+in Türkiye. In the same run in Türkiye, the relays of KRT, DMAX and Sözcü TV (#3) were refused:
+`variant: HTTP 403`.
 
 What the results mean:
 
@@ -93,7 +94,7 @@ ATV, Star TV, NOW, TV8, 360 TV, Beyaz TV, A2 TV, CNBC-e, TRT Türk, TRT Avaz, TR
 TRT Müzik, Dream Türk, TRT Çocuk, Minika Çocuk, MinikaGO, TRT Diyanet Çocuk, and all channels
 added on 2026-12-26 but TRT World. No second
 address was found that is both the broadcaster's own and publicly reachable. TV8, TRT
-Belgesel, KRT and DMAX passed in Türkiye only. TRT 2 and TRT Çocuk answered the USA in some
+Belgesel, KRT and DMAX passed in Türkiye only (KRT and DMAX no longer do). TRT 2 and TRT Çocuk answered the USA in some
 runs and refused it in others.
 
 ## Known weak spots
@@ -104,7 +105,7 @@ runs and refused it in others.
   own addresses need a signature (see "Tried and not used").
 * **A2, Minika Çocuk and MinikaGO** share the host with ATV and have no other source. They
   worked in every run so far.
-* **KRT and DMAX** depend on a relay in someone else's GitHub repository. It leads to plain
+* **KRT and DMAX** had no working source in Türkiye on 2026-12-26. They depend on a relay in someone else's GitHub repository. It leads to plain
   HTTP on an unusual port with a shared token. It can vanish at any time, and nothing better
   was found.
 * **CNN Türk's** only source is a bare IP address without HTTPS.
@@ -148,6 +149,8 @@ Looked at on 2026-12-26:
 | Beyaz TV, second source | `beyaztv.daioncdn.net/beyaztv/beyaztv.m3u8?app=fcd5c66b-da9d-44ba-a410-4f34805c397d&ce=3` | on beyaztv.com.tr, but HTTP 401 in the USA. **Add it if it passes in Türkiye.** |
 | TV2, second source | `tv2.duhnet.tv/S2/HLS_LIVE/tv2np/playlist.m3u8` | on tv2.com.tr, but no connection from the USA. **Add it if it passes in Türkiye.** |
 | Ülke TV | `livetv.radyotvonline.net/kanal7live/ulketv` | plays and shows the right picture, but ulketv.com only offers YouTube: not confirmed as the broadcaster's |
+| DMAX | `dogus.daioncdn.net/dmax/dmax.m3u8?ce=3&app=5a02c599-d17e-4982-9b04-090934d51af7&token=…` | on dmax.com.tr/canli-izle, which works again. From the USA it leads to the geoblock clip, with and without the token. **To be tried in Türkiye**, on several days because the token may expire. |
+| KRT | – | krttv.com.tr refuses automated visits, so its player was not read |
 | Meltem TV | `vhxyrsly.rocketcdn.com/meltemtv` | on meltemtv.com.tr, but the variant is not a playlist |
 | Semerkand TV | bare IP addresses | on semerkandtv.com.tr, but plain HTTP only |
 | TELE1 | `tele1-live.ercdn.net/tele1` | frozen playlist; tele1.com.tr uses YouTube |
