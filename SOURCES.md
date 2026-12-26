@@ -7,9 +7,12 @@ Checked on 2026-12-22 with `scripts/check_streams.py`, from two places:
 * a data centre in the **USA**, three to four runs, and a look at a decoded frame for the
   channel's logo. The "Result" column says what happened there.
 
-ATV, Show TV, Star TV, NOW TV, A Haber, A Spor, A2, Minika and CNBC-e were looked at again
+ATV, Show TV, Star TV, NOW, A Haber, A Spor, A2, Minika and CNBC-e were looked at again
 from the USA later that day, when ATV had failed in Türkiye with read timeouts. Changes that
 came out of it have **not** been run in Türkiye yet.
+
+On 2026-12-26, eleven channels were added, checked from a data centre in the USA only (see
+"Added on 2026-12-26").
 
 What the results mean:
 
@@ -42,6 +45,8 @@ None of this is a test on a phone or a TV.
 | Sözcü TV | 1 | `sozcutv-live.daioncdn.net` | broadcaster's CDN account | verified + picture |
 | | 2 | `sozcutv.daioncdn.net` | broadcaster's CDN account | verified + picture |
 | | 3 | `raw.githubusercontent.com/…/filbox` | used before; third-party relay | Türkiye only |
+| TRT World | 1 | `tv-trtworld.medya.trt.com.tr` | TRT | verified + picture |
+| | 2 | `trt.daioncdn.net/trtworld` | TRT's second CDN | verified + picture |
 | A Haber | 1 | `trkvz-live.ercdn.net/ahaberhd` | broadcaster's CDN account, up to 720p | verified + picture |
 | | 2 | `…turknet.ercdn.net/…/ahaber` | used before | verified + picture, sometimes slow to start |
 | TRT Spor | 1 | `tv-trtspor1.medya.trt.com.tr` | TRT | Türkiye only |
@@ -65,22 +70,39 @@ Video only, measured over 90 s (Show TV 40 s). All are H.264 High with AAC-LC at
 A Haber and A Spor, `turknet`'s 1080p is nominal: reduced to 720p and enlarged again it stays
 almost the same picture (SSIM 0.99). These are short samples; fast sport may differ.
 
+## Added on 2026-12-26
+
+Every one of them passed `scripts/check_streams.py`, and a decoded frame showed its logo.
+
+| Channel | Why this address counts as the broadcaster's |
+|---|---|
+| TV2 (formerly teve2) | the player on tv2.com.tr names it |
+| Show Türk, TVNET, TRT World | the live page of the channel names it |
+| TRT Genç, TRT EBA | TRT's domain; tabii.com lists both without DRM and not as "Premium" |
+| Çiftçi TV | ciftcitv.com embeds the player that names it |
+| PowerTürk TV, Power TV, Power Dance, PowerTürk Akustik | on the broadcaster's own domain, powerapp.com.tr |
+
+Logos come from the broadcasters' sites (TRT's from tabii.com). Three were adapted: Power TV is
+the PowerTürk logo without "TÜRK", as on air; TRT EBA is the lettering without its dark
+background; the corners of TVNET's blue tile were rounded.
+
 ## Still one source
 
-ATV, Star TV, NOW TV, TV8, 360, Beyaz TV, A2, CNBC-e, TRT Türk, TRT Avaz, TRT Kurdî, NTV, CNN Türk, TRT Haber,
+ATV, Star TV, NOW, TV8, 360 TV, Beyaz TV, A2 TV, CNBC-e, TRT Türk, TRT Avaz, TRT Kurdî, NTV, CNN Türk, TRT Haber,
 24 TV, TGRT Haber, Bloomberg HT, Ekotürk, KRT, Flash Haber, DMAX, TRT Belgesel, TRT 2,
-TRT Müzik, Dream Türk, TRT Çocuk, Minika Çocuk, Minika Go, TRT Diyanet Çocuk. No second
+TRT Müzik, Dream Türk, TRT Çocuk, Minika Çocuk, MinikaGO, TRT Diyanet Çocuk, and all channels
+added on 2026-12-26 but TRT World. No second
 address was found that is both the broadcaster's own and publicly reachable. TV8, TRT
 Belgesel, KRT and DMAX passed in Türkiye only. TRT 2 and TRT Çocuk answered the USA in some
 runs and refused it in others.
 
 ## Known weak spots
 
-* **ATV and NOW TV** have only `turknet.ercdn.net`, and it stalls. The master playlist
+* **ATV and NOW** have only `turknet.ercdn.net`, and it stalls. The master playlist
   answers within a second, then a variant often does not answer for 12 seconds and more. Which
   one changes from request to request. ATV failed this way in Türkiye, too. The broadcasters'
   own addresses need a signature (see "Tried and not used").
-* **A2, Minika Çocuk and Minika Go** share the host with ATV and have no other source. They
+* **A2, Minika Çocuk and MinikaGO** share the host with ATV and have no other source. They
   worked in every run so far.
 * **KRT and DMAX** depend on a relay in someone else's GitHub repository. It leads to plain
   HTTP on an unusual port with a shared token. It can vanish at any time, and nothing better
@@ -107,23 +129,115 @@ one that expires.
 
 | Channel | Address | Answer from the USA |
 |---|---|---|
-| ATV, A2, Minika Çocuk, Minika Go | `trkvz.daioncdn.net/{atv,a2tv,minikago_cocuk,minikago}/…` | HTTP 403 without a signature |
+| ATV, A2, Minika Çocuk, MinikaGO | `trkvz.daioncdn.net/{atv,a2tv,minikago_cocuk,minikago}/…` | HTTP 403 without a signature |
 | ATV Avrupa (**other programme**) | `trkvz-live.ercdn.net/atvavrupahd` | HTTP 401 |
-| ATV, A2, Minika Çocuk, Minika Go | `trkvz-live.ercdn.net/…`, names formed like `ahaberhd` | HTTP 403, but so does any made-up name: says nothing |
-| ATV, A2, Minika Çocuk, Minika Go | `trkvz-live.daioncdn.net/…` | HTTP 404 |
-| NOW TV | `nowtv.daioncdn.net/nowtv`, `nowtv-live-ad.ercdn.net/nowtv` | HTTP 403; nowtv.com.tr adds `st=…&e=…`, which expires |
+| ATV, A2, Minika Çocuk, MinikaGO | `trkvz-live.ercdn.net/…`, names formed like `ahaberhd` | HTTP 403, but so does any made-up name: says nothing |
+| ATV, A2, Minika Çocuk, MinikaGO | `trkvz-live.daioncdn.net/…` | HTTP 404 |
+| NOW | `nowtv.daioncdn.net/nowtv`, `nowtv-live-ad.ercdn.net/nowtv` | HTTP 403; nowtv.com.tr adds `st=…&e=…`, which expires |
 | Show TV | `ciner-live.ercdn.net/showtv` | HTTP 403; showtv.com.tr adds `st=…&e=…`, which expires |
 | CNBC-e | `{ciner,dogus}.daioncdn.net/{cnbc-e,cnbce}` (guesses) | HTTP 404. The live page of cnbce.com refuses automated visits, so its player was not read. |
 
 A 403 can also be a country restriction. Before giving up on the first row, try those
 addresses once from Türkiye.
 
+Looked at on 2026-12-26:
+
+| Channel | Address | Why not |
+|---|---|---|
+| NOW | `nowtv.daioncdn.net`, `nowtv-live-ad.ercdn.net` | the page still adds `st=…&e=…`, valid for four hours. No fixed second address exists. |
+| Beyaz TV, second source | `beyaztv.daioncdn.net/beyaztv/beyaztv.m3u8?app=fcd5c66b-da9d-44ba-a410-4f34805c397d&ce=3` | on beyaztv.com.tr, but HTTP 401 in the USA. **Add it if it passes in Türkiye.** |
+| TV2, second source | `tv2.duhnet.tv/S2/HLS_LIVE/tv2np/playlist.m3u8` | on tv2.com.tr, but no connection from the USA. **Add it if it passes in Türkiye.** |
+| Ülke TV | `livetv.radyotvonline.net/kanal7live/ulketv` | plays and shows the right picture, but ulketv.com only offers YouTube: not confirmed as the broadcaster's |
+| Meltem TV | `vhxyrsly.rocketcdn.com/meltemtv` | on meltemtv.com.tr, but the variant is not a playlist |
+| Semerkand TV | bare IP addresses | on semerkandtv.com.tr, but plain HTTP only |
+| TELE1 | `tele1-live.ercdn.net/tele1` | frozen playlist; tele1.com.tr uses YouTube |
+| tv100 | `tv100-live.daioncdn.net/tv100` | no connection; tv100.com refuses automated visits |
+| A Para, A News | `trkvz-live.ercdn.net/{aparahd,anewshd}` (guesses) | HTTP 403 |
+| tabii Spor 1–6 | `….medya.trt.com.tr` | "Premium" on tabii.com, with DRM beside it: not free to air |
+| Haber Global, Number1 TV, Number1 Türk, Kanal B, Akit TV, TV5, Bengü Türk | – | no HLS address could be read from the official page |
+
 ## Checking from Türkiye
 
 Some sources answer only there, so the daily check on GitHub's servers cannot confirm them:
 
 ```bash
-python3 scripts/check_streams.py
+python3 scripts/check_streams.py --in-turkiye
 ```
 
 Move a source up only after it passed there; delete it if it fails there on several days.
+
+## Provenance of every stream
+
+`scripts/check_repo.py provenance` compares this table with `channels.json`: every stream must
+be here, with its number, its exact address and its origin. "Used before" means that the
+address was in the list before origins were written down, and that nobody has confirmed it since.
+
+| Channel id | # | Address | Origin |
+|---|---|---|---|
+| `trt1` | 1 | `https://tv-trt1.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `trt1` | 2 | `https://trt.daioncdn.net/trt-1/master.m3u8?app=web` | TRT's second CDN, named by TRT's own platform (live pages of tabii.com) |
+| `atv` | 1 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8` | address used before; whose account this is was never documented |
+| `showtv` | 1 | `https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558` | player on showtv.com.tr |
+| `showtv` | 2 | `https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8` | address used before; whose account this is was never documented |
+| `kanald` | 1 | `https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3` | Demirören's CDN account, used before |
+| `kanald` | 2 | `https://kdlive.duhnet.tv/S2/HLS_LIVE/kanalddainp/playlist.m3u8` | CDN of the broadcaster's group |
+| `startv` | 1 | `https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3` | Doğuş group's CDN account, used before |
+| `nowtv` | 1 | `https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8` | address used before; whose account this is was never documented |
+| `tv8` | 1 | `https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3` | CDN account in the channel's name, used before |
+| `kanal7` | 1 | `https://kanal7.daioncdn.net/kanal7/kanal7.m3u8?app=f99587ad-1637-494d-8255-da35b09d17a1&ce=3` | player on kanal7.com |
+| `kanal7` | 2 | `https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8` | CDN account in the channel's name, used before |
+| `kanal7` | 3 | `https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8` | Kanal 7 Avrupa, used as a fallback: the programme differs |
+| `tv360` | 1 | `https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8` | live page of tv360.com.tr |
+| `beyaztv` | 1 | `https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8` | CDN account in the channel's name, used before |
+| `a2tv` | 1 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8` | address used before; whose account this is was never documented |
+| `cnbce` | 1 | `https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8` | address used before; whose account this is was never documented |
+| `trtturk` | 1 | `https://tv-trtturk.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `trtavaz` | 1 | `https://tv-trtavaz.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `trtkurdi` | 1 | `https://tv-trtkurdi.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `diyanettv` | 1 | `https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8` | mediatriple CDN, used before |
+| `diyanettv` | 2 | `https://b01c02nl.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8` | another edge of the same CDN |
+| `ntv` | 1 | `https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web` | Doğuş group's CDN account, used before |
+| `trthaber` | 1 | `https://tv-trthaber.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `cnnturk` | 1 | `http://85.117.61.84/cnnturk/index.m3u8` | bare IP address, used before, operator unknown; the one plain HTTP exception |
+| `haberturk` | 1 | `https://ciner.daioncdn.net/haberturktv/haberturktv.m3u8?app=c98ab0b0-50cc-495b-bb37-778e91f5ff5b&ce=3` | Ciner group's CDN account |
+| `haberturk` | 2 | `https://tv.ensonhaber.com/haberturk/haberturk.m3u8` | relay of the news site ensonhaber.com, **not the broadcaster's** |
+| `halktv` | 1 | `https://halktv-live.daioncdn.net/halktv/halktv.m3u8` | CDN account in the channel's name, used before |
+| `halktv` | 2 | `https://halktv.daioncdn.net/halktv/halktv.m3u8?app=web` | CDN account in the channel's name |
+| `sozcutv` | 1 | `https://sozcutv-live.daioncdn.net/sozcutv/sozcutv.m3u8` | CDN account in the channel's name |
+| `sozcutv` | 2 | `https://sozcutv.daioncdn.net/sozcutv/sozcutv.m3u8?app=web` | CDN account in the channel's name |
+| `sozcutv` | 3 | `https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8` | relay in a third party's GitHub repository, **not the broadcaster's** |
+| `ahaber` | 1 | `https://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8` | Turkuvaz group's CDN account |
+| `ahaber` | 2 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8` | address used before; whose account this is was never documented |
+| `tv24` | 1 | `https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8` | live page of yirmidort.tv |
+| `tgrthaber` | 1 | `https://canli.tgrthaber.com/tgrt.m3u8` | the broadcaster's own domain, player on tgrthaber.com |
+| `bloomberght` | 1 | `https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?app=web` | Ciner group's CDN account, used before |
+| `ekoturk` | 1 | `https://cdn.ekoturk.net/hls/master.m3u8` | the broadcaster's own domain |
+| `krt` | 1 | `https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/krthd.m3u8` | relay in a third party's GitHub repository, **not the broadcaster's**; documented exception |
+| `flashhaber` | 1 | `https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8` | mediatriple CDN, used before |
+| `trtspor` | 1 | `https://tv-trtspor1.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `trtspor` | 2 | `https://trt.daioncdn.net/trtspor/master.m3u8?app=web&platform=trtspor` | TRT's second CDN, named by TRT's own platform (live pages of tabii.com) |
+| `trtsporyildiz` | 1 | `https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor` | TRT's second CDN, named by TRT's own platform (live pages of tabii.com) |
+| `trtsporyildiz` | 2 | `https://tv-trtspor2.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `aspor` | 1 | `https://trkvz-live.ercdn.net/asporhd/asporhd.m3u8` | Turkuvaz group's CDN account |
+| `aspor` | 2 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8` | address used before; whose account this is was never documented |
+| `dmax` | 1 | `https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8` | relay in a third party's GitHub repository, **not the broadcaster's**; documented exception |
+| `trtbelgesel` | 1 | `https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `trt2` | 1 | `https://tv-trt2.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `trtmuzik` | 1 | `https://tv-trtmuzik.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `dreamturk` | 1 | `https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8` | CDN of the broadcaster's group, used before |
+| `trtcocuk` | 1 | `https://tv-trtcocuk.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `minikacocuk` | 1 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8` | address used before; whose account this is was never documented |
+| `minikago` | 1 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8` | address used before; whose account this is was never documented |
+| `trtdiyanetcocuk` | 1 | `https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `tv2` | 1 | `https://demiroren.daioncdn.net/teve2/teve2.m3u8?ce=3&app=6aab838a-437e-4a1b-bbd0-e30f79cdbbbd` | live page of tv2.com.tr |
+| `showturk` | 1 | `https://ciner.daioncdn.net/showturk/showturk.m3u8?app=web` | live page of showturk.com.tr |
+| `trtgenc` | 1 | `https://tv-trtgenc.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+| `tvnet` | 1 | `https://tvnet-live.lg.mncdn.com/tvnet-live/tvnet/playlist.m3u8` | live page of tvnet.com.tr |
+| `trtworld` | 1 | `https://tv-trtworld.medya.trt.com.tr/master.m3u8` | TRT's own domain, live page of trtworld.com |
+| `trtworld` | 2 | `https://trt.daioncdn.net/trtworld/master.m3u8?app=web` | TRT's second CDN |
+| `ciftcitv` | 1 | `https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8` | player that ciftcitv.com embeds |
+| `powerturk` | 1 | `https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8` | the broadcaster's own domain |
+| `powertv` | 1 | `https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8` | the broadcaster's own domain |
+| `powerdance` | 1 | `https://livetv.powerapp.com.tr/dance/dance.smil/playlist.m3u8` | the broadcaster's own domain |
+| `powerturkakustik` | 1 | `https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8` | the broadcaster's own domain |
+| `trteba` | 1 | `https://tv-e-okul01.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |

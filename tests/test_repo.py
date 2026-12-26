@@ -1,3 +1,5 @@
+import copy
+import json
 import sys
 import tempfile
 import unittest
@@ -5,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_repo import RAW_BASE, logo_errors, old_name_lines, webp_size  # noqa: E402
+from check_repo import (HTTP_ALLOWED, PROVENANCE_HEADING, RAW_BASE, catalog_errors, logo_errors,  # noqa: E402
+                        old_name_lines, provenance_errors, webp_size)
 
 OLD = "sade" + "-tv-data"  # In two parts, or the check would find this file.
 
@@ -40,23 +43,95 @@ class LogoTest(unittest.TestCase):
             with self.assertRaises(ValueError, msg=raw):
                 webp_size(raw)
 
-    def test_references(self):
+    def test_every_channel_has_its_file_and_every_file_its_channel(self):
         with tempfile.TemporaryDirectory() as name:
             folder = Path(name)
+
+            def errors(identifier="a", url=RAW_BASE + "a.webp"):
+                return logo_errors({"channels": [{"id": identifier, "logo": url}]}, folder)
+
+            self.assertEqual(1, len(errors()))  # No such file.
+            for raw, count in ((webp(lossy(160, 160)), 0), (webp(lossy(161, 10)), 1), (b"", 1)):
+                (folder / "a.webp").write_bytes(raw)
+                self.assertEqual(count, len(errors()), raw)
             (folder / "a.webp").write_bytes(webp(lossy(160, 160)))
-            (folder / "big.webp").write_bytes(webp(lossy(161, 10)))
-            (folder / "empty.webp").write_bytes(b"")
-
-            def errors(url):
-                return logo_errors({"channels": [{"id": "a", "logo": url}]}, folder)
-
-            for url in (RAW_BASE + "a.webp", "", None, "https://example.com/a.png"):
-                self.assertEqual([], errors(url), url)
-            for url in (RAW_BASE + "missing.webp", RAW_BASE + "A.webp", RAW_BASE + "big.webp",
-                        RAW_BASE + "empty.webp", RAW_BASE + "a.png", RAW_BASE + "../a.webp",
-                        RAW_BASE.replace("/main/", "/other/") + "a.webp",
+            for url in ("", None, "https://example.com/a.png", RAW_BASE + "A.webp", RAW_BASE + "b.webp",
+                        RAW_BASE + "a.png", RAW_BASE.replace("/main/", "/other/") + "a.webp",
                         RAW_BASE.replace("etona-data", OLD) + "a.webp"):
-                self.assertEqual(1, len(errors(url)), url)
+                self.assertEqual(1, len(errors(url=url)), url)
+            (folder / "orphan.webp").write_bytes(webp(lossy(160, 160)))
+            self.assertEqual(["logos/orphan.webp: no channel uses it"], errors())
+
+
+class CatalogTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads((ROOT / "channels.json").read_text(encoding="utf-8"))
+        cls.sources = (ROOT / "SOURCES.md").read_text(encoding="utf-8")
+
+    def errors(self, change):
+        """What is found after [change] was made to the channel at the top of the list."""
+        data = copy.deepcopy(self.data)
+        change(data["channels"][0])
+        return catalog_errors(data)
+
+    def test_published_files_are_valid(self):
+        self.assertEqual([], catalog_errors(self.data))
+        self.assertEqual([], provenance_errors(self.data, self.sources))
+        self.assertEqual([], logo_errors(self.data, ROOT / "logos"))
+
+    def test_required_fields_and_types(self):
+        for field in ("id", "name", "categoryId", "order", "isDefaultFavorite", "streams", "logo"):
+            self.assertTrue(self.errors(lambda c: c.pop(field)), field)
+        for change in ({"order": "1"}, {"order": True}, {"isDefaultFavorite": 1}, {"streams": {}}, {"streams": []},
+                       {"streams": ["https://x/a"]}, {"streams": [{"url": "https://x/a", "refrer": "typo"}]},
+                       {"name": " A"}, {"id": "A b"}, {"categoryId": "none"}, {"epgId": ""}, {"epgId": None},
+                       {"alias": ["typo"]}):
+            self.assertTrue(self.errors(lambda c: c.update(change)), change)
+
+    def test_optional_fields_may_be_left_out(self):
+        self.assertEqual([], self.errors(lambda c: (c.pop("epgId", None), c.pop("aliases", None))))
+
+    def test_nothing_is_used_twice(self):
+        other = self.data["channels"][1]
+        for field in ("id", "name", "order", "epgId"):
+            self.assertTrue(self.errors(lambda c: c.update({field: other[field]})), field)
+
+    def test_aliases(self):
+        name, other = self.data["channels"][0]["name"], self.data["channels"][1]["name"]
+        self.assertEqual([], self.errors(lambda c: c.update(aliases=["Bir Kanal", "birkanal"])))
+        for aliases in ("text", [], [""], [1], [" a"], ["a  b"], ["Işık", "ışık"], ["İz", "iz"], [name.lower()], [other]):
+            self.assertTrue(self.errors(lambda c: c.update(aliases=aliases)), aliases)
+
+    def test_one_stream_per_host(self):
+        def streams(*urls):
+            return self.errors(lambda c: c.update(streams=[{"url": url} for url in urls]))
+
+        self.assertEqual([], streams("https://a.example/1.m3u8", "https://b.example/1.m3u8"))
+        for second in ("https://a.example/2.m3u8", "https://A.EXAMPLE/2.m3u8", "https://a.example:443/2.m3u8",
+                       "https://a.example./2.m3u8"):
+            self.assertTrue(streams("https://a.example/1.m3u8", second), second)
+
+    def test_plain_http_only_where_allowed(self):
+        (channel, address), = HTTP_ALLOWED
+        for url in ("http://a.example/1.m3u8", address, "ftp://a.example/1", "https:///1", "https://a.example:x/1"):
+            self.assertTrue(self.errors(lambda c: c.update(streams=[{"url": url}])), url)
+        data = copy.deepcopy(self.data)
+        next(c for c in data["channels"] if c["id"] == channel)["streams"] = [{"url": "https://a.example/1.m3u8"}]
+        self.assertEqual(1, len(catalog_errors(data)))  # The exception is no longer in use.
+
+    def test_provenance(self):
+        data = {"channels": [{"id": "a", "streams": [{"url": "https://x/1"}, {"url": "https://y/2"}]}]}
+        rows = ["| `a` | 1 | `https://x/1` | broadcaster |", "| `a` | 2 | `https://y/2` | broadcaster |"]
+
+        def errors(*lines, heading=PROVENANCE_HEADING):
+            return provenance_errors(data, "\n".join(["# Title", heading, *lines, "## Next", "| `z` | text |"]))
+
+        self.assertEqual([], errors(*rows))
+        self.assertTrue(errors(*rows, heading="## Other"))
+        for wrong in ([rows[0]], [*rows, rows[1]], [*rows, "| `b` | 1 | `https://z/1` | gone |"],
+                      [rows[0], "| `a` | 2 | `https://y/2` |  |"], [rows[0], "| `a` | 2 | `https://y/other` | old |"]):
+            self.assertTrue(errors(*wrong), wrong)
 
 
 class OldNameTest(unittest.TestCase):

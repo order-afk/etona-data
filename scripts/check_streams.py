@@ -9,7 +9,10 @@ Writes stream_report.md (for people, becomes the GitHub issue) and stream_report
 Exit code: 0 fine, 1 a channel has no working source or the EPG is down, 2 invalid channels.json.
 
 What a result means depends on where this runs: some broadcasters refuse foreign
-countries. Such a source counts as "region", not as broken. Run it in Türkiye to know.
+countries. Such a source counts as "region", not as broken. So does a relay whose own
+playlist loads but leads to a server that does not answer. In Türkiye, that is an outage:
+
+    python3 scripts/check_streams.py --in-turkiye
 """
 from __future__ import annotations
 
@@ -33,6 +36,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "channels.json"
 WORKERS = 32  # They only wait for the network.
 RETRY_DELAY_SECONDS = 15
+# Playlists here only point to a server elsewhere (KRT, DMAX: see SOURCES.md), which drops
+# connections from abroad instead of answering 403.
+RELAY_HOSTS = {"raw.githubusercontent.com"}
 # Ids the app keeps for itself (ChannelConfig.kt); it drops categories that use them.
 RESERVED_CATEGORIES = {"harici", "favoriler"}
 
@@ -134,6 +140,15 @@ def check_streams(channels: list[dict]) -> dict[tuple[str, int], Result]:
     return results
 
 
+def region_blocked_relays(results: dict[tuple[str, int], Result]) -> None:
+    """Abroad, silence behind a relay says nothing. A relay that is gone itself stays broken."""
+    for result in results.values():
+        if (result.status == BROKEN and urlsplit(result.url).hostname in RELAY_HOSTS
+                and result.unreachable_part in ("variant", "segment")):
+            result.status = GEO
+            result.reason += " (aktarıcı açılıyor, arkasındaki sunucu bu ülkeye yanıt vermiyor)"
+
+
 def channel_verdict(statuses: list[str]) -> str:
     if OK in statuses:
         return OK
@@ -175,7 +190,7 @@ def write_report(channels, results, epg_error, epg_missing, output: Path) -> boo
         ("### ❌ EPG", [f"- {epg_error}"] if epg_error else []),
         ("### ⚠️ Bozuk kaynak (kanal yedekle çalışıyor)",
          list(lines_for(lambda i, n, r: i not in dead and r.status == BROKEN))),
-        ("### 🌍 Bu ülkeden doğrulanamadı (401/403)", list(lines_for(lambda i, n, r: r.status == GEO))),
+        ("### 🌍 Uyarı: bu ülkeden doğrulanamadı (bölge kısıtı, arıza sayılmaz)", list(lines_for(lambda i, n, r: r.status == GEO))),
         ("### ℹ️ Güvensiz (http) kaynak", [f"- {names[i]}" for i in insecure]),
         ("### ℹ️ EPG verisi olmayan kanal", [f"- `{i}`" for i in epg_missing]),
     ]
@@ -200,6 +215,7 @@ def main() -> int:
     arguments = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     arguments.add_argument("--schema-only", action="store_true")
     arguments.add_argument("--channel", action="append", default=[])
+    arguments.add_argument("--in-turkiye", action="store_true", help="a silent relay is an outage, not a region block")
     arguments.add_argument("--output", type=Path, default=ROOT)
     options = arguments.parse_args()
 
@@ -219,7 +235,10 @@ def main() -> int:
     epg_error, epg_missing = None, []
     if data.get("epgUrl") and not options.channel:
         epg_error, epg_missing = check_epg(data["epgUrl"], {c["epgId"] for c in channels if c.get("epgId")})
-    return int(write_report(channels, check_streams(channels), epg_error, epg_missing, options.output))
+    results = check_streams(channels)
+    if not options.in_turkiye:
+        region_blocked_relays(results)
+    return int(write_report(channels, results, epg_error, epg_missing, options.output))
 
 
 if __name__ == "__main__":
