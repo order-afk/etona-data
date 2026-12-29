@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T06:38:52Z",
+  "updatedAt": "2026-12-29T10:04:35Z",
   "epgUrl": "https://www.open-epg.com/files/turkey.xml.gz",
   "categories": [
     {
@@ -700,7 +700,8 @@
       "isDefaultFavorite": false,
       "streams": [
         {
-          "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8"
+          "url": "https://dogus.daioncdn.net/dmax/dmax.m3u8?ce=3&app=5a02c599-d17e-4982-9b04-090934d51af7",
+          "referer": "https://www.dmax.com.tr/"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/dmax.webp"

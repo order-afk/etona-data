@@ -35,11 +35,11 @@ Bu kurallardan eski, belgelenmiş istisnalar. Yenileri için örnek değildir:
 | Kanal | İstisna |
 |---|---|
 | CNN Türk | Tek kaynağı HTTPS kullanmayan (`http://`) çıplak bir IP adresi; işleteni bilinmiyor |
-| KRT, DMAX | Tek kaynakları, üçüncü bir kişinin GitHub deposundaki aktarıcı; arkasındaki sunucu HTTPS kullanmıyor |
+| KRT | Tek kaynağı, üçüncü bir kişinin GitHub deposundaki aktarıcı; arkasındaki sunucu HTTPS kullanmıyor |
 | Sözcü TV | 3. kaynağı aynı depodaki aktarıcı; arkasındaki sunucu aynı |
 | Habertürk | 2. kaynağı bir haber sitesinin aktarıcısı |
 
-26 Aralık 2026'da Türkiye'den yapılan denetimde KRT, DMAX ve Sözcü TV aktarıcıları HTTP 403
+26 Aralık 2026'da Türkiye'den yapılan denetimde KRT ve Sözcü TV aktarıcıları HTTP 403
 verdi. Bazı eski adreslerin kime ait olduğu da doğrulanmadı; `SOURCES.md` bunları belirtir.
 
 ## Dosyalar
@@ -129,7 +129,7 @@ yazılır.
 * **⚠️ Bozuk kaynak:** kanal başka bir kaynaktan çalışıyor.
 * **🌍 Bölge uyarısı:** kaynak 401, 403 veya 451 verdi ya da aktarıcının arkasındaki sunucu
   yanıtsız. GitHub sunucuları Türkiye dışında olduğundan arıza sayılmaz. `--in-turkiye` ile
-  bunlar da arıza sayılır. Aktarıcının 401, 403 veya 451 vermesi her yerde arızadır.
+  bunlar da arıza sayılır. "Bu ülkede izlenemez" yayınına yönlendirme de böyledir. Aktarıcının 401, 403 veya 451 vermesi her yerde arızadır.
 * **ℹ️ Güvensiz kaynak:** yayın yolunda HTTPS kullanmayan ilk sunucu. Listedeki adres `https://`
   olsa da arkasındaki sunucu olmayabilir; çevrimdışı denetim bunu göremez.
 

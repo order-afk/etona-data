@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "channels.json"
 WORKERS = 32  # They only wait for the network.
 RETRY_DELAY_SECONDS = 15
-# Playlists here only point to a server elsewhere (KRT, DMAX: see SOURCES.md), which drops
+# Playlists here only point to a server elsewhere (KRT: see SOURCES.md), which drops
 # connections from abroad instead of answering 403. A 403 from it is no region block: in December
 # 2026 it came in Türkiye and abroad alike.
 RELAY_HOSTS = {"raw.githubusercontent.com"}

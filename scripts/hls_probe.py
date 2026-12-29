@@ -94,6 +94,9 @@ class _Client:
                 code, location, body = self._request(url, first)
                 if code in (301, 302, 303, 307, 308) and location:
                     url = urljoin(url, location)
+                    # DMAX sends other countries to a clip that says so. It plays, but it is not the channel.
+                    if "geoblock" in url.lower():
+                        raise ProbeError(f"{what}: bölge engeli yayınına yönlendirildi", GEO)
                 elif code < 300:
                     return body, url
                 else:
