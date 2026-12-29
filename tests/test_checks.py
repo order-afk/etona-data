@@ -5,11 +5,12 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_streams import channel_verdict, region_blocked_relays, schema_errors  # noqa: E402
-from hls_probe import BROKEN, GEO, OK, Result, probe  # noqa: E402
+from hls_probe import BROKEN, GEO, OK, Result, _Client, probe  # noqa: E402
 
 TS = (b"\x47" + b"\x00" * 187) * 4
 
@@ -144,6 +145,19 @@ class ProbeTest(unittest.TestCase):
             result = Result(url=url, unreachable_part=part)
             region_blocked_relays({("a", 0): result})
             self.assertEqual(expected, result.status, (url, part))
+
+    def test_plain_http_is_noticed_wherever_it_starts(self):
+        # An https address can lead to a server without it, as the relays of KRT and DMAX do.
+        host = f"127.0.0.1:{self.server.server_port}"
+        self.assertEqual(host, self.check("good4").plain_http)
+        self.assertEqual("127.0.0.1:1", probe("http://127.0.0.1:1/x.m3u8", timeout=2).plain_http)
+        client = _Client({}, timeout=3)
+        with client, mock.patch.object(client, "_request", side_effect=[
+                (200, None, b"playlist"), (302, "http://cdn.example:9090/b.ts", b""), (200, None, b"media")]):
+            client.get("https://tv.example/a.m3u8", "playlist")
+            self.assertIsNone(client.plain_http)
+            client.get("https://tv.example/a.ts", "segment")
+            self.assertEqual("cdn.example:9090", client.plain_http)
 
     def test_channel_lives_as_long_as_one_source_does(self):
         self.assertEqual(OK, channel_verdict([BROKEN, GEO, OK]))

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T12:00:00Z",
+  "updatedAt": "2026-12-29T06:38:52Z",
   "epgUrl": "https://www.open-epg.com/files/turkey.xml.gz",
   "categories": [
     {
@@ -697,7 +697,7 @@
       "categoryId": "belgesel",
       "order": 33,
       "epgId": "DMAX.tr",
-      "isDefaultFavorite": true,
+      "isDefaultFavorite": false,
       "streams": [
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8"

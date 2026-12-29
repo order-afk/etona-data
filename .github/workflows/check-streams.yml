@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Exit code 1 is a finding (a channel is down), reported in the issue below.
       # Anything else means that the check itself failed, and must be seen as such.
@@ -43,14 +43,14 @@ jobs:
 
       # Comparing a few days shows which sources come and go.
       - name: Keep the full result
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: stream-report
           path: stream_report.json
           retention-days: 30
 
       - name: Open, update, or close alert issue
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');

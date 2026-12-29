@@ -39,7 +39,8 @@ class Result:
     status: str = BROKEN
     reason: str = ""
     unreachable_part: str | None = None  # What got no answer at all: "playlist", "variant" or "segment".
-    https: bool = False
+    https: bool = False  # Of the address in the list. What it leads to is in plain_http.
+    plain_http: str | None = None  # First server on the way, that was asked without HTTPS.
     redirected_to: str | None = None
     startup_ms: int | None = None
     heights: list[int] = field(default_factory=list)
@@ -72,6 +73,7 @@ class _Client:
         self.headers, self.timeout = headers, timeout
         self.connections: dict[tuple[str, str], http.client.HTTPConnection] = {}
         self.proxies = urllib.request.getproxies()
+        self.plain_http: str | None = None
 
     def __enter__(self) -> _Client:
         return self
@@ -87,6 +89,8 @@ class _Client:
         """The answer, or only its [first] bytes, and the address after redirects."""
         try:
             for _ in range(MAX_REDIRECTS):
+                if urlsplit(url).scheme == "http":
+                    self.plain_http = self.plain_http or urlsplit(url).netloc
                 code, location, body = self._request(url, first)
                 if code in (301, 302, 303, 307, 308) and location:
                     url = urljoin(url, location)
@@ -227,7 +231,10 @@ def probe(
         headers["Referer"] = referer
     try:
         with _Client(headers, timeout) as client:
-            _follow(client, result, check_advancing)
+            try:
+                _follow(client, result, check_advancing)
+            finally:
+                result.plain_http = client.plain_http
         result.status = OK
     except ProbeError as error:
         result.status, result.reason = error.status, str(error)
