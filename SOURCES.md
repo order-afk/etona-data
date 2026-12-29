@@ -105,9 +105,11 @@ runs and refused it in others.
   own addresses need a signature (see "Tried and not used").
 * **A2, Minika Çocuk and MinikaGO** share the host with ATV and have no other source. They
   worked in every run so far.
-* **KRT and DMAX** had no working source in Türkiye on 2026-12-26. They depend on a relay in someone else's GitHub repository. It leads to plain
+* **KRT and DMAX** had no working source in Türkiye on 2026-12-26, and the daily check in the USA
+  got the same HTTP 403 on 2026-12-29. They depend on a relay in someone else's GitHub repository. It leads to plain
   HTTP on an unusual port with a shared token. It can vanish at any time, and nothing better
-  was found.
+  was found. The daily check therefore counts a relay's refusal as an outage, not as a region
+  block, and DMAX is no longer a default favourite.
 * **CNN Türk's** only source is a bare IP address without HTTPS.
 * **TGRT Haber** has two servers behind `canli.tgrthaber.com`, each with its own segment
   numbers. A segment listed by one is a 404 on the other. The check used to open a new

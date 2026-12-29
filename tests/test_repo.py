@@ -16,6 +16,7 @@ from check_repo import (HTTP_ALLOWED, PROVENANCE_HEADING, RAW_BASE, catalog_erro
 from hls_probe import BROKEN, GEO, OK, Result  # noqa: E402
 
 OLD = "sade" + "-tv-data"  # In two parts, or the check would find this file.
+RELAY = "https://raw.githubusercontent.com/a/b/krt.m3u8"
 
 
 def webp(*chunks):
@@ -139,9 +140,9 @@ class CatalogTest(unittest.TestCase):
             self.assertTrue(errors(*wrong), wrong)
 
 
-class InTurkiyeTest(unittest.TestCase):
+class VerdictTest(unittest.TestCase):
     def run_check(self, results, *flags):
-        """Exit code and verdict for KRT, if its only source, a relay, gives these results in turn."""
+        """Exit code, verdict and number of tries for KRT, if its only source gives these results in turn."""
         with (tempfile.TemporaryDirectory() as folder,
               mock.patch.object(check_streams, "probe", side_effect=results) as probe,
               mock.patch.object(check_streams, "RETRY_DELAY_SECONDS", 0),
@@ -151,17 +152,37 @@ class InTurkiyeTest(unittest.TestCase):
             report = json.loads((Path(folder) / "stream_report.json").read_text(encoding="utf-8"))
         return code, report["channels"]["krt"]["verdict"], probe.call_count
 
-    def test_a_refused_or_silent_relay_is_an_outage_only_in_turkiye(self):
-        url = "https://raw.githubusercontent.com/a/b/krt.m3u8"
-        refused = Result(url=url, status=GEO, reason="variant: HTTP 403")
-        silent = Result(url=url, status=BROKEN, reason="variant: timed out", unreachable_part="variant")
-        for result, attempts_abroad in ((refused, 1), (silent, 2)):
-            def copies():
-                return [copy.copy(result), copy.copy(result)]
-            self.assertEqual((0, GEO, attempts_abroad), self.run_check(copies()), result.reason)
-            self.assertEqual((1, BROKEN, 2), self.run_check(copies(), "--in-turkiye"), result.reason)
-        # One bad moment is not an outage in Türkiye either.
-        self.assertEqual((0, OK, 2), self.run_check([copy.copy(refused), Result(url=url, status=OK)], "--in-turkiye"))
+    def test_a_refused_relay_is_an_outage_everywhere(self):
+        # In December 2026 the relays answered 403 in Türkiye and abroad alike.
+        refused = Result(url=RELAY, status=GEO, reason="variant: HTTP 403")
+        for flags in ((), ("--in-turkiye",)):
+            self.assertEqual((1, BROKEN, 2), self.run_check([copy.copy(refused), copy.copy(refused)], *flags), flags)
+            # One bad moment is not an outage.
+            self.assertEqual((0, OK, 2), self.run_check([copy.copy(refused), Result(url=RELAY, status=OK)], *flags), flags)
+
+    def test_a_silent_relay_is_an_outage_only_in_turkiye(self):
+        silent = Result(url=RELAY, status=BROKEN, reason="variant: timed out", unreachable_part="variant")
+        self.assertEqual((0, GEO, 2), self.run_check([copy.copy(silent), copy.copy(silent)]))
+        self.assertEqual((1, BROKEN, 2), self.run_check([copy.copy(silent), copy.copy(silent)], "--in-turkiye"))
+
+    def test_a_refusing_broadcaster_is_an_outage_only_in_turkiye(self):
+        refused = Result(url="https://tv.example/a.m3u8", status=GEO, reason="playlist: HTTP 403")
+        self.assertEqual((0, GEO, 1), self.run_check([copy.copy(refused)]))
+        self.assertEqual((1, BROKEN, 2), self.run_check([copy.copy(refused), copy.copy(refused)], "--in-turkiye"))
+
+
+class ReportTest(unittest.TestCase):
+    def test_names_the_server_without_https_behind_a_source(self):
+        channels = [{"id": i, "name": i.upper(), "streams": [{}]} for i in ("direct", "relay", "safe")]
+        results = {("direct", 0): Result(url="http://192.0.2.1/x.m3u8", status=OK, plain_http="192.0.2.1"),
+                   ("relay", 0): Result(url=RELAY, status=BROKEN, plain_http="cdn.example:9090"),
+                   ("safe", 0): Result(url="https://tv.example/x.m3u8", status=OK)}
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            check_streams.write_report(channels, results, None, [], Path(folder))
+            report = (Path(folder) / "stream_report.md").read_text(encoding="utf-8")
+        section = report.split("(http) kaynak\n", 1)[1].split("\n\n", 1)[0]
+        self.assertEqual(["- **DIRECT** (akış #1): `192.0.2.1`", "- **RELAY** (akış #1): `cdn.example:9090`"],
+                         section.strip().splitlines())
 
 
 class OldNameTest(unittest.TestCase):
