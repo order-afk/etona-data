@@ -15,6 +15,9 @@ On 2026-12-26, eleven channels were added (see "Added on 2026-12-26"). They pass
 in Türkiye. In the same run in Türkiye, the relays of KRT, DMAX and Sözcü TV (#3) were refused:
 `variant: HTTP 403`.
 
+On 2026-12-29 the maintainer measured the default favourites and eleven new addresses in Türkiye, see
+"Measured in Türkiye on 2026-12-29".
+
 What the results mean:
 
 * **verified** – playlist, variant and media segments load, the playlist advances
@@ -94,22 +97,26 @@ ATV, Star TV, NOW, TV8, 360 TV, Beyaz TV, A2 TV, CNBC-e, TRT Türk, TRT Avaz, TR
 TRT Müzik, Dream Türk, TRT Çocuk, Minika Çocuk, MinikaGO, TRT Diyanet Çocuk, and all channels
 added on 2026-12-26 but TRT World. No second
 address was found that is both the broadcaster's own and publicly reachable. TV8, TRT
-Belgesel, KRT and DMAX passed in Türkiye only (KRT and DMAX no longer do). TRT 2 and TRT Çocuk answered the USA in some
+Belgesel and DMAX passed in Türkiye only. KRT did, too, but no longer does. TRT 2 and TRT Çocuk answered the USA in some
 runs and refused it in others.
 
 ## Known weak spots
 
-* **ATV and NOW** have only `turknet.ercdn.net`, and it stalls. The master playlist
-  answers within a second, then a variant often does not answer for 12 seconds and more. Which
-  one changes from request to request. ATV failed this way in Türkiye, too. The broadcasters'
+* **ATV and NOW** have only `turknet.ercdn.net`. There, requests for the best quality hang, on
+  both of its servers (see "Measured in Türkiye on 2026-12-29"). The list therefore names one lower
+  quality directly instead of the master playlist: ATV 720p, NOW 480p. Players cannot go lower on a
+  slow line then. To be measured again in the evening, when more people watch. The broadcasters'
   own addresses need a signature (see "Tried and not used").
 * **A2, Minika Çocuk and MinikaGO** share the host with ATV and have no other source. They
   worked in every run so far.
-* **KRT and DMAX** had no working source in Türkiye on 2026-12-26, and the daily check in the USA
-  got the same HTTP 403 on 2026-12-29. They depend on a relay in someone else's GitHub repository. It leads to plain
+* **KRT** had no working source in Türkiye on 2026-12-26, and the daily check in the USA
+  got the same HTTP 403 on 2026-12-29. It depends on a relay in someone else's GitHub repository. It leads to plain
   HTTP on an unusual port with a shared token. It can vanish at any time, and nothing better
   was found. The daily check therefore counts a relay's refusal as an outage, not as a region
-  block, and DMAX is no longer a default favourite.
+  block.
+* **DMAX** plays without the token that dmax.com.tr adds to its address. That may change. Other
+  countries are sent to a clip that says so (`…tlctv_geoblock.smil`), which the check reports as a
+  region block. It is no default favourite until it has worked for some time.
 * **CNN Türk's** only source is a bare IP address without HTTPS.
 * **TGRT Haber** has two servers behind `canli.tgrthaber.com`, each with its own segment
   numbers. A segment listed by one is a 404 on the other. The check used to open a new
@@ -148,10 +155,10 @@ Looked at on 2026-12-26:
 | Channel | Address | Why not |
 |---|---|---|
 | NOW | `nowtv.daioncdn.net`, `nowtv-live-ad.ercdn.net` | the page still adds `st=…&e=…`, valid for four hours. No fixed second address exists. |
-| Beyaz TV, second source | `beyaztv.daioncdn.net/beyaztv/beyaztv.m3u8?app=fcd5c66b-da9d-44ba-a410-4f34805c397d&ce=3` | on beyaztv.com.tr, but HTTP 401 in the USA. **Add it if it passes in Türkiye.** |
-| TV2, second source | `tv2.duhnet.tv/S2/HLS_LIVE/tv2np/playlist.m3u8` | on tv2.com.tr, but no connection from the USA. **Add it if it passes in Türkiye.** |
+| Beyaz TV, second source | `beyaztv.daioncdn.net/beyaztv/beyaztv.m3u8?app=fcd5c66b-da9d-44ba-a410-4f34805c397d&ce=3` | on beyaztv.com.tr, but HTTP 401 in the USA and in Türkiye |
+| TV2, second source | `tv2.duhnet.tv/S2/HLS_LIVE/tv2np/playlist.m3u8` | on tv2.com.tr, but the host name does not exist, neither in the USA nor in Türkiye |
 | Ülke TV | `livetv.radyotvonline.net/kanal7live/ulketv` | plays and shows the right picture, but ulketv.com only offers YouTube: not confirmed as the broadcaster's |
-| DMAX | `dogus.daioncdn.net/dmax/dmax.m3u8?ce=3&app=5a02c599-d17e-4982-9b04-090934d51af7&token=…` | on dmax.com.tr/canli-izle, which works again. From the USA it leads to the geoblock clip, with and without the token. **To be tried in Türkiye**, on several days because the token may expire. |
+| DMAX | `raw.githubusercontent.com/…/filbox/dmaxhd.m3u8` | third-party relay, HTTP 403 since 2026-12-26. Replaced on 2026-12-29 by the address on dmax.com.tr/canli-izle, without its token. |
 | KRT | – | krttv.com.tr refuses automated visits, so its player was not read |
 | Meltem TV | `vhxyrsly.rocketcdn.com/meltemtv` | on meltemtv.com.tr, but the variant is not a playlist |
 | Semerkand TV | bare IP addresses | on semerkandtv.com.tr, but plain HTTP only |
@@ -160,6 +167,41 @@ Looked at on 2026-12-26:
 | A Para, A News | `trkvz-live.ercdn.net/{aparahd,anewshd}` (guesses) | HTTP 403 |
 | tabii Spor 1–6 | `….medya.trt.com.tr` | "Premium" on tabii.com, with DRM beside it: not free to air |
 | Haber Global, Number1 TV, Number1 Türk, Kanal B, Akit TV, TV5, Bengü Türk | – | no HLS address could be read from the official page |
+
+### Measured in Türkiye on 2026-12-29
+
+Five runs of every source of the default favourites, one after the other. Time to the first media:
+
+| Channel | Runs passed | Median | Longest |
+|---|---|---|---|
+| ATV | **1 of 5** | 10.5 s | 10.5 s |
+| NOW | **3 of 5** | 4.0 s | 11.6 s |
+| TRT 1 (#1 / #2) | all | 1.9 / 0.7 s | 2.7 / 0.8 s |
+| TRT Belgesel | all | 1.7 s | 3.0 s |
+| Show TV, Kanal D, Star TV, TV8, Kanal 7, 360 TV, NTV, TRT Haber: every source | all | 0.2–0.7 s | 1.6 s |
+
+Show TV #2 is on `turknet.ercdn.net`, too, and had no trouble.
+
+Then every quality of the three was requested six times, three times from each of the two servers.
+Seconds until the playlist answered, "–" for none within 20 s:
+
+| | Best quality | Next | Lower |
+|---|---|---|---|
+| ATV | 1080p: 0.8, 0.8, 6.8, 11.3, –, – | 720p: 0.7, 0.7, 0.8, 1.8, 2.3, 2.3 | 480p up to 4.8, 360p up to 3.7 |
+| NOW | 720p: 1.2, 1.3, 2.7, 5.2, 16.8, 17.8 | 480p: 0.2, 0.2, 0.3, 0.3, 1.3, 1.7 | 360p up to 3.8 |
+| Show TV #2 | 1080p: up to 2.9 | 720p: up to 1.3 | 480p up to 0.3, 360p up to 1.3 |
+
+The server and the version of HTTP made no clear difference.
+
+New addresses, two runs each. Only DMAX passed (0.7 s, up to 720p):
+
+| Channel | Address | Answer in Türkiye |
+|---|---|---|
+| TRT Belgesel | `tv-trtbelgesel-dai.medya.trt.com.tr` | frozen playlist |
+| TRT Belgesel, TRT Haber | `trt.daioncdn.net/{trtbelgesel,trthaber}` (guesses) | HTTP 404 |
+| TRT Haber | `tv-trthaber-dai.medya.trt.com.tr` (guess) | no such host |
+| 360 TV | `turkmedya-live.ercdn.net/tv360` | HTTP 404 |
+| TV8, Star TV, NTV | `tv8-live.daioncdn.net/tv8`, `dogus-live.daioncdn.net/{startv,ntv}` | HTTP 403 |
 
 ## Checking from Türkiye
 
@@ -181,13 +223,13 @@ address was in the list before origins were written down, and that nobody has co
 |---|---|---|---|
 | `trt1` | 1 | `https://tv-trt1.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
 | `trt1` | 2 | `https://trt.daioncdn.net/trt-1/master.m3u8?app=web` | TRT's second CDN, named by TRT's own platform (live pages of tabii.com) |
-| `atv` | 1 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8` | address used before; whose account this is was never documented |
+| `atv` | 1 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_720p.m3u8` | 720p of the address used before; whose account this is was never documented |
 | `showtv` | 1 | `https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558` | player on showtv.com.tr |
 | `showtv` | 2 | `https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8` | address used before; whose account this is was never documented |
 | `kanald` | 1 | `https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3` | Demirören's CDN account, used before |
 | `kanald` | 2 | `https://kdlive.duhnet.tv/S2/HLS_LIVE/kanalddainp/playlist.m3u8` | CDN of the broadcaster's group |
 | `startv` | 1 | `https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3` | Doğuş group's CDN account, used before |
-| `nowtv` | 1 | `https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8` | address used before; whose account this is was never documented |
+| `nowtv` | 1 | `https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_480p.m3u8` | 480p of the address used before; whose account this is was never documented |
 | `tv8` | 1 | `https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3` | CDN account in the channel's name, used before |
 | `kanal7` | 1 | `https://kanal7.daioncdn.net/kanal7/kanal7.m3u8?app=f99587ad-1637-494d-8255-da35b09d17a1&ce=3` | player on kanal7.com |
 | `kanal7` | 2 | `https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8` | CDN account in the channel's name, used before |
@@ -225,7 +267,7 @@ address was in the list before origins were written down, and that nobody has co
 | `trtsporyildiz` | 2 | `https://tv-trtspor2.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
 | `aspor` | 1 | `https://trkvz-live.ercdn.net/asporhd/asporhd.m3u8` | Turkuvaz group's CDN account |
 | `aspor` | 2 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8` | address used before; whose account this is was never documented |
-| `dmax` | 1 | `https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8` | relay in a third party's GitHub repository, **not the broadcaster's**; documented exception |
+| `dmax` | 1 | `https://dogus.daioncdn.net/dmax/dmax.m3u8?ce=3&app=5a02c599-d17e-4982-9b04-090934d51af7` | Doğuş group's CDN account, player on dmax.com.tr |
 | `trtbelgesel` | 1 | `https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
 | `trt2` | 1 | `https://tv-trt2.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
 | `trtmuzik` | 1 | `https://tv-trtmuzik.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |

@@ -35,6 +35,8 @@ class Server(BaseHTTPRequestHandler):
             return self.answer(401 if name == "locked" else 403)
         if name == "relay":  # Loads, but leads to a server that does not answer.
             return self.answer(200, b"#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nhttp://127.0.0.1:1/x.m3u8\n")
+        if name == "abroad":  # As DMAX does: a clip that says "not in your country", and that plays.
+            return self.answer(302, location="/tv_geoblock.smil/master.m3u8")
         if name in ("moved", "loop"):
             return self.answer(302, location="/good3/master.m3u8" if name == "moved" else self.path)
         if name == "hangup":
@@ -125,6 +127,11 @@ class ProbeTest(unittest.TestCase):
         self.assertEqual(OK, result.status, result.reason)
         self.assertTrue(result.redirected_to.endswith("/good3/master.m3u8"), result.redirected_to)
         self.assertEqual(BROKEN, self.check("loop").status)
+
+    def test_a_geoblock_clip_is_not_the_channel(self):
+        result = self.check("abroad")
+        self.assertEqual(GEO, result.status, result.reason)
+        self.assertIn("bölge", result.reason)
 
     def test_refused_is_not_broken(self):
         self.assertEqual(GEO, self.check("forbidden").status)
