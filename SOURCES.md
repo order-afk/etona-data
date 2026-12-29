@@ -102,10 +102,10 @@ runs and refused it in others.
 
 ## Known weak spots
 
-* **ATV and NOW** have only `turknet.ercdn.net`, and it stalls. The master playlist
-  answers within a second, then a variant often does not answer for 12 seconds and more. Which
-  one changes from request to request. In Türkiye, ATV started in 1 of 5 runs on 2026-12-29 and
-  NOW in 3 of 5; the longest successful starts took more than 10 seconds. The broadcasters'
+* **ATV and NOW** have only `turknet.ercdn.net`. There, requests for the best quality hang, on
+  both of its servers (see "Measured in Türkiye on 2026-12-29"). The list therefore names one lower
+  quality directly instead of the master playlist: ATV 720p, NOW 480p. Players cannot go lower on a
+  slow line then. To be measured again in the evening, when more people watch. The broadcasters'
   own addresses need a signature (see "Tried and not used").
 * **A2, Minika Çocuk and MinikaGO** share the host with ATV and have no other source. They
   worked in every run so far.
@@ -182,6 +182,17 @@ Five runs of every source of the default favourites, one after the other. Time t
 
 Show TV #2 is on `turknet.ercdn.net`, too, and had no trouble.
 
+Then every quality of the three was requested six times, three times from each of the two servers.
+Seconds until the playlist answered, "–" for none within 20 s:
+
+| | Best quality | Next | Lower |
+|---|---|---|---|
+| ATV | 1080p: 0.8, 0.8, 6.8, 11.3, –, – | 720p: 0.7, 0.7, 0.8, 1.8, 2.3, 2.3 | 480p up to 4.8, 360p up to 3.7 |
+| NOW | 720p: 1.2, 1.3, 2.7, 5.2, 16.8, 17.8 | 480p: 0.2, 0.2, 0.3, 0.3, 1.3, 1.7 | 360p up to 3.8 |
+| Show TV #2 | 1080p: up to 2.9 | 720p: up to 1.3 | 480p up to 0.3, 360p up to 1.3 |
+
+The server and the version of HTTP made no clear difference.
+
 New addresses, two runs each. Only DMAX passed (0.7 s, up to 720p):
 
 | Channel | Address | Answer in Türkiye |
@@ -212,13 +223,13 @@ address was in the list before origins were written down, and that nobody has co
 |---|---|---|---|
 | `trt1` | 1 | `https://tv-trt1.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
 | `trt1` | 2 | `https://trt.daioncdn.net/trt-1/master.m3u8?app=web` | TRT's second CDN, named by TRT's own platform (live pages of tabii.com) |
-| `atv` | 1 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8` | address used before; whose account this is was never documented |
+| `atv` | 1 | `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_720p.m3u8` | 720p of the address used before; whose account this is was never documented |
 | `showtv` | 1 | `https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558` | player on showtv.com.tr |
 | `showtv` | 2 | `https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8` | address used before; whose account this is was never documented |
 | `kanald` | 1 | `https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3` | Demirören's CDN account, used before |
 | `kanald` | 2 | `https://kdlive.duhnet.tv/S2/HLS_LIVE/kanalddainp/playlist.m3u8` | CDN of the broadcaster's group |
 | `startv` | 1 | `https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3` | Doğuş group's CDN account, used before |
-| `nowtv` | 1 | `https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8` | address used before; whose account this is was never documented |
+| `nowtv` | 1 | `https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_480p.m3u8` | 480p of the address used before; whose account this is was never documented |
 | `tv8` | 1 | `https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3` | CDN account in the channel's name, used before |
 | `kanal7` | 1 | `https://kanal7.daioncdn.net/kanal7/kanal7.m3u8?app=f99587ad-1637-494d-8255-da35b09d17a1&ce=3` | player on kanal7.com |
 | `kanal7` | 2 | `https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8` | CDN account in the channel's name, used before |

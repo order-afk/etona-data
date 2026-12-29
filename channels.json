@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T10:04:35Z",
+  "updatedAt": "2026-12-29T11:37:33Z",
   "epgUrl": "https://www.open-epg.com/files/turkey.xml.gz",
   "categories": [
     {
@@ -63,7 +63,7 @@
       "isDefaultFavorite": true,
       "streams": [
         {
-          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8"
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_720p.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/atv.webp"
@@ -149,7 +149,7 @@
       "isDefaultFavorite": true,
       "streams": [
         {
-          "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8"
+          "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_480p.m3u8"
         }
       ],
       "logo": "https://raw.githubusercontent.com/order-afk/etona-data/main/logos/nowtv.webp"
