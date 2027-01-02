@@ -291,7 +291,7 @@ address was in the list before origins were written down, and that nobody has co
 
 ## EPG sources
 
-`epg-sources.json` defines the ordered open Turkish XMLTV feeds aggregated by `scripts/build_epg.py` into the rolling `epg-latest` GitHub Release (`epg.xml.gz`).
+`channels.json` consumes the compiled rolling `epg-latest` release (`https://github.com/order-afk/etona-data/releases/download/epg-latest/epg.xml.gz`). `epg-sources.json` defines the ordered open Turkish XMLTV feeds aggregated by `scripts/build_epg.py` into that release asset.
 
 | Source id | URL | Role |
 |---|---|---|
