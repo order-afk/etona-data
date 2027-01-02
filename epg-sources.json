@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "iptv_epg_tr",
+      "url": "https://iptv-epg.org/files/epg-tr.xml.gz",
+      "timeoutSec": 40,
+      "licenseNote": "Third-party XMLTV feed (iptv-epg.org); programme data is excluded from this repository's MIT License."
+    },
+    {
+      "id": "open_epg_tr",
+      "url": "https://www.open-epg.com/files/turkey.xml.gz",
+      "timeoutSec": 40,
+      "licenseNote": "Third-party XMLTV feed (open-epg.com); programme data is excluded from this repository's MIT License."
+    },
+    {
+      "id": "epgshare01_tr1",
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+      "timeoutSec": 40,
+      "licenseNote": "Third-party XMLTV feed (epgshare01.online); programme data is excluded from this repository's MIT License."
+    }
+  ],
+  "channels": {
+    "trt1": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRT1.tr",
+        "open_epg_tr": "TRT1.tr",
+        "epgshare01_tr1": ["TRT.1.HD.tr", "TRT.1.tr"]
+      }
+    },
+    "atv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "ATV.tr",
+        "open_epg_tr": "atv.tr",
+        "epgshare01_tr1": ["ATV.HD.tr", "ATV.tr"]
+      }
+    },
+    "showtv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "ShowTV.tr",
+        "open_epg_tr": "ShowTV.tr",
+        "epgshare01_tr1": ["SHOW.TV.HD.tr", "SHOW.TV.tr"]
+      }
+    },
+    "kanald": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "KanalD.tr",
+        "open_epg_tr": "KanalD.tr",
+        "epgshare01_tr1": ["KANAL.D.HD.tr", "KANAL.D.tr"]
+      }
+    },
+    "startv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "StarTV.tr",
+        "open_epg_tr": "StarTV.tr",
+        "epgshare01_tr1": ["STAR.TV.HD.tr", "STAR.TV.tr"]
+      }
+    },
+    "nowtv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "NOWTV.tr",
+        "open_epg_tr": "NOW.tr",
+        "epgshare01_tr1": ["FOX.HD.tr", "FOX.tr"]
+      }
+    },
+    "tv8": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TV8.tr",
+        "open_epg_tr": "TV8.tr",
+        "epgshare01_tr1": ["TV8.tr", "TV8.HD.tr"]
+      }
+    },
+    "kanal7": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "KANAL7.tr",
+        "open_epg_tr": "kanal7.tr",
+        "epgshare01_tr1": "KANAL.7.HD.tr"
+      }
+    },
+    "tv360": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "360.tr",
+        "open_epg_tr": "360.tr",
+        "epgshare01_tr1": "360.HD.tr"
+      }
+    },
+    "beyaztv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "BEYAZTV.tr",
+        "open_epg_tr": "BeyazTV.tr",
+        "epgshare01_tr1": "BEYAZ.TV.HD.tr"
+      }
+    },
+    "a2tv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "A2.tr",
+        "open_epg_tr": "A2.tr",
+        "epgshare01_tr1": ["A2.tr", "A2.HD.tr"]
+      }
+    },
+    "cnbce": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "CNBCE.tr"
+      }
+    },
+    "trtturk": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTTURK.tr",
+        "open_epg_tr": "TRTTurk.tr",
+        "epgshare01_tr1": "TRT.TÜRK.tr"
+      }
+    },
+    "trtavaz": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTAVAZ.tr",
+        "open_epg_tr": "TRTAvaz.tr",
+        "epgshare01_tr1": "TRT.AVAZ.HD.tr"
+      }
+    },
+    "trtkurdi": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTKurdi.tr",
+        "open_epg_tr": "TRTKurdi.tr",
+        "epgshare01_tr1": "TRT.KURDİ.tr"
+      }
+    },
+    "diyanettv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "DiyanetTV.tr",
+        "open_epg_tr": "DiyanetTV.tr"
+      }
+    },
+    "ntv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "NTV.tr",
+        "open_epg_tr": "NTV.tr",
+        "epgshare01_tr1": ["NTV.tr", "NTV.HD.tr"]
+      }
+    },
+    "trthaber": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTHaber.tr",
+        "open_epg_tr": "TRTHaber.tr",
+        "epgshare01_tr1": ["TRT.HABER.HD.tr", "TRT.HABER.tr"]
+      }
+    },
+    "cnnturk": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "CNNTÜRK.tr",
+        "open_epg_tr": "CNNTurk.tr",
+        "epgshare01_tr1": "CNN.TÜRK.HD.tr"
+      }
+    },
+    "haberturk": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "HABERTURK.tr",
+        "open_epg_tr": "HABERTURKTV.tr",
+        "epgshare01_tr1": ["HABERTÜRK.tr", "HABERTÜRK.HD.tr"]
+      }
+    },
+    "halktv": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "HalkTV.tr",
+        "open_epg_tr": "HalkTV.tr"
+      }
+    },
+    "sozcutv": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": ["SOZCUTV.tr", "SZC.tr"]
+      }
+    },
+    "ahaber": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "AHaber.tr",
+        "open_epg_tr": "AHaber.tr",
+        "epgshare01_tr1": ["A.HABER.HD.tr", "A.HABER.tr"]
+      }
+    },
+    "tv24": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "KANAL24.tr",
+        "open_epg_tr": "24.tr",
+        "epgshare01_tr1": ["24.TV.tr", "24.TV.HD.tr"]
+      }
+    },
+    "tgrthaber": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TGRTHaber.tr",
+        "open_epg_tr": "TGRTHaber.tr",
+        "epgshare01_tr1": "TGRT.HABER.tr"
+      }
+    },
+    "bloomberght": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "BloombergHT.tr",
+        "open_epg_tr": "BloombergHT.tr",
+        "epgshare01_tr1": ["BLOOMBERG.HT.HD.tr", "BLOOMBERG.HT.tr"]
+      }
+    },
+    "ekoturk": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "EKOTÜRKTV.tr",
+        "open_epg_tr": ["Ekoturk.tr", "EKOTURKTV.tr"],
+        "epgshare01_tr1": "EKOTÜRK.tr"
+      }
+    },
+    "krt": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "KRTTV.tr",
+        "open_epg_tr": ["KRT.tr", "KRTTV.tr"]
+      }
+    },
+    "flashhaber": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "FlashHaber.tr"
+      }
+    },
+    "trtspor": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTSPOR.tr",
+        "open_epg_tr": "TRTSpor.tr",
+        "epgshare01_tr1": ["TRT.SPOR.HD.tr", "TRT.SPOR.tr"]
+      }
+    },
+    "trtsporyildiz": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTSPORYILDIZ.tr",
+        "open_epg_tr": "TRTSporYildiz.tr"
+      }
+    },
+    "aspor": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "ASpor.tr",
+        "open_epg_tr": "ASpor.tr",
+        "epgshare01_tr1": ["A.SPOR.tr", "A.SPOR.HD.tr"]
+      }
+    },
+    "dmax": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "DMAX.tr",
+        "open_epg_tr": "DMAX.tr",
+        "epgshare01_tr1": ["DMAX.tr", "DMAX.HD.tr"]
+      }
+    },
+    "trtbelgesel": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTBelgesel.tr",
+        "open_epg_tr": "TRTBelgesel.tr",
+        "epgshare01_tr1": ["TRT.BELGESEL.HD.tr", "TRT.BELGESEL.tr"]
+      }
+    },
+    "trt2": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRT2.tr",
+        "open_epg_tr": "TRT2.tr"
+      }
+    },
+    "trtmuzik": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTMüzik.tr",
+        "open_epg_tr": "TRTMuzik.tr",
+        "epgshare01_tr1": "TRT.MÜZİK.tr"
+      }
+    },
+    "dreamturk": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "DreamTurk.tr"
+      }
+    },
+    "trtcocuk": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTÇocuk.tr",
+        "open_epg_tr": "TRTCocuk.tr",
+        "epgshare01_tr1": ["TRT.ÇOCUK.tr", "TRT.ÇOCUK.HD.tr"]
+      }
+    },
+    "minikacocuk": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "MinikaCocuk.tr",
+        "epgshare01_tr1": "MİNİKA.ÇOCUK.tr"
+      }
+    },
+    "minikago": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "MinikaGO.tr",
+        "open_epg_tr": "MinikaGO.tr",
+        "epgshare01_tr1": "MİNİKA.GO.tr"
+      }
+    },
+    "trtdiyanetcocuk": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "TRTDiyanetCocuk.tr"
+      }
+    },
+    "tv2": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "Teve2.tr",
+        "open_epg_tr": "TV2.tr",
+        "epgshare01_tr1": "TEVE2.HD.tr"
+      }
+    },
+    "showturk": {
+      "policy": "optional",
+      "sources": {
+        "open_epg_tr": "SHOWTURK.tr"
+      }
+    },
+    "trtgenc": {
+      "policy": "optional",
+      "sources": {
+        "open_epg_tr": "TRTGenc.tr"
+      }
+    },
+    "tvnet": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TVNET.tr",
+        "open_epg_tr": "TVNet.tr",
+        "epgshare01_tr1": "TVNET.HD.tr"
+      }
+    },
+    "trtworld": {
+      "policy": "required",
+      "sources": {
+        "iptv_epg_tr": "TRTWorld.tr",
+        "open_epg_tr": "TRTWorld.tr",
+        "epgshare01_tr1": "TRT.WORLD.HD.tr"
+      }
+    },
+    "ciftcitv": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "CIFTCITV.tr"
+      }
+    },
+    "powerturk": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "PowerTurk.tr"
+      }
+    },
+    "powertv": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "PowerTV.tr"
+      }
+    },
+    "powerdance": {
+      "policy": "none",
+      "sources": {}
+    },
+    "powerturkakustik": {
+      "policy": "none",
+      "sources": {}
+    },
+    "trteba": {
+      "policy": "required",
+      "sources": {
+        "open_epg_tr": "TRTEba.tr"
+      }
+    }
+  }
+}
