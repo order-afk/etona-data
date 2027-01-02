@@ -288,3 +288,16 @@ address was in the list before origins were written down, and that nobody has co
 | `powerdance` | 1 | `https://livetv.powerapp.com.tr/dance/dance.smil/playlist.m3u8` | the broadcaster's own domain |
 | `powerturkakustik` | 1 | `https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8` | the broadcaster's own domain |
 | `trteba` | 1 | `https://tv-e-okul01.medya.trt.com.tr/master.m3u8` | TRT's own domain, named by TRT's own platform (live pages of tabii.com) |
+
+## EPG sources
+
+`epg-sources.json` defines the ordered open Turkish XMLTV feeds aggregated by `scripts/build_epg.py` into the rolling `epg-latest` GitHub Release (`epg.xml.gz`).
+
+| Source id | URL | Role |
+|---|---|---|
+| `iptv_epg_tr` | `https://iptv-epg.org/files/epg-tr.xml.gz` | Primary (7-day horizon; covers major national channels including TRT 1, ATV, Kanal D, 24 TV, TRT Spor, TRT Spor Yıldız, TRT Çocuk) |
+| `open_epg_tr` | `https://www.open-epg.com/files/turkey.xml.gz` | Secondary (covers channels missing from `iptv_epg_tr`, e.g. CNBC-e, Sözcü TV, Flash Haber, Dream Türk, TRT Diyanet Çocuk, Çiftçi TV, PowerTürk, Power TV, TRT EBA; also tracks optional `showturk`/`trtgenc`) |
+| `epgshare01_tr1` | `https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz` | Tertiary backup |
+
+> **License note:** The MIT License in `LICENSE` does **not** cover third-party EPG programme data from any of the feeds above. All rights in the programme listings remain with their respective owners.
+

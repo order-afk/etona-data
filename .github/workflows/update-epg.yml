@@ -1,0 +1,129 @@
+name: Update Multi-Source EPG
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # Every 6 hours (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-epg
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: epg-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download previous epg.xml.gz for carry-forward
+        run: |
+          mkdir -p dist prev
+          gh release download "$RELEASE_TAG" \
+            --pattern "epg.xml.gz" \
+            --dir prev \
+            --clobber || echo "No previous $RELEASE_TAG release found; starting fresh."
+
+      - name: Build filtered canonical EPG
+        id: build
+        run: |
+          prev_arg=""
+          if [ -f prev/epg.xml.gz ]; then
+            prev_arg="--previous prev/epg.xml.gz"
+          fi
+          python3 scripts/build_epg.py \
+            --channels channels.json \
+            --sources epg-sources.json \
+            --output dist/epg.xml.gz \
+            --report dist/epg-report.json \
+            $prev_arg \
+            --min-active-channels 35
+
+      - name: Publish rolling release epg-latest
+        run: |
+          notes="Rolling multi-source EPG bundle for Etona (generated automatically every 6 hours)."
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/epg.xml.gz dist/epg-report.json --clobber
+            gh release edit "$RELEASE_TAG" --notes "$notes"
+          else
+            gh release create "$RELEASE_TAG" dist/epg.xml.gz dist/epg-report.json \
+              --title "EPG Latest (Rolling)" \
+              --notes "$notes"
+          fi
+
+      - name: Open, update, or close [EPG Alert] issue
+        if: always() && hashFiles('dist/epg-report.json') != ''
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('dist/epg-report.json', 'utf8'));
+            const missing = report.missingRequired || [];
+            const title = '[EPG Alert] Missing required EPG channels';
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+            });
+            const existing = issues.find(i => i.title === title);
+
+            if (missing.length > 0) {
+              const sourceRows = (report.sources || []).map(s => {
+                const status = s.ok ? `OK (${s.channelsWithFuture} active, max \`${s.maxStopUtc || '-'}\`)` : `FAIL (\`${s.error || 'error'}\`)`;
+                return `| \`${s.id}\` | ${status} |`;
+              }).join('\n');
+              const body = [
+                `## [EPG Alert] ${missing.length} required channel(s) have no future programmes`,
+                '',
+                `- **Generated:** \`${report.generatedAt}\``,
+                `- **Active channels:** ${report.activeChannels} / ${report.requiredChannels} required`,
+                `- **Anti-wipe triggered:** ${report.antiWipeTriggered}`,
+                '',
+                '### Missing Required Channels',
+                ...missing.map(id => `- \`${id}\``),
+                '',
+                '### Source Health',
+                '| Source | Status |',
+                '| --- | --- |',
+                sourceRows,
+                '',
+                'This issue is managed automatically by `update-epg.yml` and closes when all required channels recover.',
+              ].join('\n');
+
+              if (existing) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body,
+                });
+              } else {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title,
+                  body,
+                });
+              }
+            } else if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: `✅ All ${report.requiredChannels} required channels recovered as of \`${report.generatedAt}\`. Closing automatically.`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                state: 'closed',
+              });
+            }

@@ -167,7 +167,37 @@ def channel_verdict(statuses: list[str]) -> str:
 # ------------------------------------------------------------------ Report
 
 
-def write_report(channels, results, epg_error, epg_missing, output: Path) -> bool:
+def _load_epg_policies(channels: list[dict]) -> tuple[set[str], set[str]]:
+    """Return (required_epg_ids, optional_epg_ids) from epg-sources.json if present."""
+    policy_file = ROOT / "epg-sources.json"
+    if not policy_file.is_file():
+        return {c["epgId"] for c in channels if c.get("epgId")}, set()
+    try:
+        cfg = json.loads(policy_file.read_text(encoding="utf-8")).get("channels", {})
+    except Exception:
+        return {c["epgId"] for c in channels if c.get("epgId")}, set()
+    required: set[str] = set()
+    optional: set[str] = set()
+    for ch in channels:
+        epg_id = ch.get("epgId")
+        if not epg_id:
+            continue
+        policy = cfg.get(ch["id"], {}).get("policy", "required")
+        if policy == "required":
+            required.add(epg_id)
+        elif policy == "optional":
+            optional.add(epg_id)
+    return required, optional
+
+
+def write_report(
+    channels,
+    results,
+    epg_error,
+    epg_missing,
+    output: Path,
+    required_epg_ids: set[str] | None = None,
+) -> bool:
     names = {c["id"]: c.get("name", c["id"]) for c in channels}
     by_channel = {c["id"]: [results[c["id"], i] for i in range(len(c["streams"]))] for c in channels}
     verdicts = {i: channel_verdict([r.status for r in rs]) for i, rs in by_channel.items()}
@@ -185,7 +215,13 @@ def write_report(channels, results, epg_error, epg_missing, output: Path) -> boo
     insecure = [f"- **{names[i]}** (akış #{number}): `{r.plain_http}`"
                 for i, rs in by_channel.items() for number, r in enumerate(rs, start=1) if r.plain_http]
     alive = sum(r.status == OK for r in results.values())
-    critical = bool(dead or epg_error)
+    if required_epg_ids is None:
+        required_missing: list[str] = []
+        optional_missing: list[str] = list(epg_missing)
+    else:
+        required_missing = [i for i in epg_missing if i in required_epg_ids]
+        optional_missing = [i for i in epg_missing if i not in required_epg_ids]
+    critical = bool(dead or epg_error or required_missing)
 
     text = [
         "## Etona Günlük Yayın & EPG Kontrolü",
@@ -198,11 +234,12 @@ def write_report(channels, results, epg_error, epg_missing, output: Path) -> boo
     sections = [
         ("### ❌ Kritik: hiçbir kaynağı çalışmıyor", list(lines_for(lambda i, n, r: i in dead))),
         ("### ❌ EPG", [f"- {epg_error}"] if epg_error else []),
+        ("### ❌ Kritik: zorunlu kanalda güncel EPG verisi yok", [f"- `{i}`" for i in required_missing]),
         ("### ⚠️ Bozuk kaynak (kanal yedekle çalışıyor)",
          list(lines_for(lambda i, n, r: i not in dead and r.status == BROKEN))),
         ("### 🌍 Uyarı: bu ülkeden doğrulanamadı (bölge kısıtı, arıza sayılmaz)", list(lines_for(lambda i, n, r: r.status == GEO))),
         ("### ℹ️ Güvensiz (http) kaynak", insecure),
-        ("### ℹ️ EPG verisi olmayan kanal", [f"- `{i}`" for i in epg_missing]),
+        ("### ℹ️ EPG verisi olmayan kanal", [f"- `{i}`" for i in optional_missing]),
     ]
     for title, items in sections:
         if items:
@@ -212,7 +249,12 @@ def write_report(channels, results, epg_error, epg_missing, output: Path) -> boo
     (output / "stream_report.json").write_text(json.dumps({
         "checkedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "critical": critical,
-        "epg": {"error": epg_error, "missing": epg_missing},
+        "epg": {
+            "error": epg_error,
+            "missing": epg_missing,
+            "requiredMissing": required_missing,
+            "optionalMissing": optional_missing,
+        },
         "channels": {
             i: {"verdict": verdicts[i], "streams": [r.as_dict() for r in rs]} for i, rs in by_channel.items()
         },
@@ -243,12 +285,14 @@ def main() -> int:
         print("Böyle bir kanal yok")
         return 2
     epg_error, epg_missing = None, []
+    required_epg_ids: set[str] | None = None
     if data.get("epgUrl") and not options.channel:
-        epg_error, epg_missing = check_epg(data["epgUrl"], {c["epgId"] for c in channels if c.get("epgId")})
+        required_epg_ids, optional_epg_ids = _load_epg_policies(channels)
+        epg_error, epg_missing = check_epg(data["epgUrl"], required_epg_ids | optional_epg_ids)
     results = check_streams(channels, options.in_turkiye)
     if not options.in_turkiye:
         region_blocked_relays(results)
-    return int(write_report(channels, results, epg_error, epg_missing, options.output))
+    return int(write_report(channels, results, epg_error, epg_missing, options.output, required_epg_ids))
 
 
 if __name__ == "__main__":

@@ -56,9 +56,23 @@ check 'Python files compile' python3 -m py_compile scripts/*.py tests/*.py
 check 'channels.json' python3 scripts/check_streams.py --schema-only
 check 'fields, search names, hosts and https' python3 scripts/check_repo.py catalog
 check 'SOURCES.md covers every stream' python3 scripts/check_repo.py provenance
+check 'epg-sources.json consistency' python3 -c '
+import json, sys
+from pathlib import Path
+sys.path.insert(0, "scripts")
+from build_epg import validate_epg_sources
+errors = validate_epg_sources(
+    json.loads(Path("channels.json").read_text(encoding="utf-8")),
+    json.loads(Path("epg-sources.json").read_text(encoding="utf-8")),
+    Path("SOURCES.md").read_text(encoding="utf-8"),
+)
+if errors:
+    sys.exit("\n".join(errors))
+'
 check 'logos' python3 scripts/check_repo.py logos
 check "no trace of the repository's old name" python3 scripts/check_repo.py old-name
 check 'unit tests' unit_tests
+check 'EPG unit tests' python3 -m unittest discover -s scripts -v
 
 if [ "$failures" -gt 0 ]; then
     printf '\nQA gate failed: %d check(s)\n' "$failures" >&2
